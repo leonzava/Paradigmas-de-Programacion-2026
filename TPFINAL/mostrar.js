@@ -14,9 +14,9 @@ function recorrerTareas(lista) {
         console.log("No hay tareas para mostrar.");
         return;
     }
-    for (const [index, tarea] of lista.entries()) {
+     lista.forEach((tarea, index) => {
         console.log(`[${index + 1}] ${tarea.titulo}`);
-    }
+    });
 }
 
 function mostrarDetalle(tarea) {

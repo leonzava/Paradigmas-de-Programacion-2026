@@ -1,48 +1,31 @@
-const { randomUUID } = require("crypto");
+// Traemos la clase Tarea: ahora las tareas se crean con "new Tarea(...)" en vez de armar un objeto suelto.
+const { Tarea } = require("./Tarea.js");
 
+// Crea una tarea nueva. Mantiene los mismos parámetros de siempre, así agregarTarea.js no se entera del cambio.
+// Los datos que no pasamos (id, creacion, ultimaEdicion, eliminada, eliminadaEn) los completa el constructor de Tarea.
 function crearTarea(titulo, descripcion = "", estado = "Pendiente", dificultad = "Facil", vencimiento = null) {
-    return {
-        id: randomUUID(),
-        titulo,
-        descripcion,
-        estado,
-        dificultad,
-        creacion: new Date(),
-        ultimaEdicion: new Date(),
-        vencimiento: vencimiento,
-        eliminada: false,
-        eliminadaEn: null
-    };
+    return new Tarea({ titulo, descripcion, estado, dificultad, vencimiento });
 }
 
+// Agrega una tarea a la lista (modifica la lista que le pasan: es una función impura).
 function agregarTarea(lista, tarea) {
     lista.push(tarea);
 }
 
+// Elimina lógicamente la tarea que tenga ese id (no la saca de la lista, solo la marca).
+// "find" recorre la lista y devuelve la PRIMERA tarea que cumple la condición, o undefined si no hay ninguna.
+// Antes esto era un for que revisaba todas; ahora la tarea se marca a sí misma con tarea.eliminar().
 function eliminarTareaLogica(lista, idTarea) {
-    const fechaEliminacion = new Date();
-
-    for (const tarea of lista) {
-        if (tarea.id === idTarea) {
-            tarea.eliminada = true;
-            tarea.eliminadaEn = fechaEliminacion;
-            tarea.ultimaEdicion = fechaEliminacion;
-        }
+    const tarea = lista.find(t => t.id === idTarea);
+    if (tarea !== undefined) {
+        tarea.eliminar();
     }
 }
 
+// Devuelve una lista NUEVA solo con las tareas que no fueron eliminadas (no toca la original).
+// "filter" se queda con las tareas para las que la condición da true. Es una función PURA.
 function obtenerTareasActivas(lista) {
-    const activas = [];
-
-    for (const tarea of lista) {
-        if (tarea.eliminada === true) {
-            // Se omite porque está marcada como eliminada lógicamente
-        } else {
-            activas.push(tarea);
-        }
-    }
-
-    return activas;
+    return lista.filter(tarea => tarea.estaActiva());
 }
 
 const listaDeTareas = [];

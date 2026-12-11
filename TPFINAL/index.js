@@ -17,10 +17,10 @@ if (datos === null) {
     // 3) Traducir cada tarea válida al formato de la app.
     const traducidas = validas.map(traducirTarea);
 
-    // 4) Pasarlas a la lista que usa el menú (una por una).
-    for (const tarea of traducidas) {
-        listaDeTareas.push(tarea);
-    }
+    // 4) Pasarlas a la lista que usa el menú.
+    // CAMBIO: antes era un for que hacía push una por una. Los "..." (spread) "desparraman" la lista
+    // en elementos sueltos, y push los agrega a todos juntos de una sola vez.
+    listaDeTareas.push(...traducidas);
 
     // 5) Mostrar el resumen.
     console.log(`Se cargaron ${validas.length} de ${datos.length} tareas (${descartadas} descartadas).`);

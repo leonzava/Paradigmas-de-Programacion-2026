@@ -83,14 +83,11 @@ function guardarTareas(lista, ruta) {
         destino = RUTA;
     }
 
-    // 1) Traducir cada tarea al formato del archivo.
-    // Recorremos la lista con un "for" y vamos armando un array nuevo con las tareas listas
-    // para el JSON (fechas como texto, descripción vacía como null, id y eliminada conservados).
-    const paraArchivo = [];
-    for (const tarea of lista) {
-        const tareaTraducida = traducirParaArchivo(tarea);
-        paraArchivo.push(tareaTraducida);
-    }
+      // 1) Traducir cada tarea al formato del archivo.
+    // CAMBIO: antes se recorría la lista con un "for" y se armaba el array a mano con push.
+    // "map" hace exactamente eso: aplica traducirParaArchivo a cada tarea y devuelve un array NUEVO
+    // con los resultados (fechas como texto, descripción vacía como null, id y eliminada conservados).
+    const paraArchivo = lista.map(tarea => traducirParaArchivo(tarea));
 
     // 2) Convertir la lista en texto JSON. El "null, 2" es para que quede con sangrías de 2 espacios,
     // así si abrís tasks.json a mano podés leerlo cómodo.

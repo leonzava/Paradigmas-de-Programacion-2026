@@ -9,49 +9,34 @@ function calcularPorcentaje(cantidad, total) {
     }
 }
 
-// Cuenta cuántas tareas hay en cada estado usando if / else explícitos.
-function contarPorEstado(lista) {
-    const conteo = {
-        "Pendiente": 0,
-        "En Curso": 0,
-        "Terminada": 0,
-        "Cancelada": 0
-    };
-
-    for (const tarea of lista) {
-        if (tarea.estado === "Pendiente") {
-            conteo["Pendiente"] = conteo["Pendiente"] + 1;
-        } else if (tarea.estado === "En Curso") {
-            conteo["En Curso"] = conteo["En Curso"] + 1;
-        } else if (tarea.estado === "Terminada") {
-            conteo["Terminada"] = conteo["Terminada"] + 1;
-        } else if (tarea.estado === "Cancelada") {
-            conteo["Cancelada"] = conteo["Cancelada"] + 1;
-        }
-    }
-
-    return conteo;
+// Cuenta cuántas tareas de la lista tienen en el campo "campo" el valor "valor".
+// Ejemplo: contarCon(lista, "estado", "Pendiente") cuenta las tareas Pendientes.
+// "filter" se queda solo con las tareas que coinciden y ".length" dice cuántas son.
+// tarea[campo] sirve para leer un atributo cuyo nombre llega en una variable
+// (si campo vale "estado", tarea[campo] es lo mismo que tarea.estado).
+// Es PURA: no modifica la lista. Antes cada conteo repetía un for con if / else if; ahora hay una sola función.
+function contarCon(lista, campo, valor) {
+    const coinciden = lista.filter(tarea => tarea[campo] === valor);
+    return coinciden.length;
 }
 
-// Cuenta cuántas tareas hay en cada dificultad usando if / else explícitos.
-function contarPorDificultad(lista) {
-    const conteo = {
-        "Facil": 0,
-        "Medio": 0,
-        "Dificil": 0
+// Cuenta cuántas tareas hay en cada estado.
+function contarPorEstado(lista) {
+    return {
+        "Pendiente": contarCon(lista, "estado", "Pendiente"),
+        "En Curso": contarCon(lista, "estado", "En Curso"),
+        "Terminada": contarCon(lista, "estado", "Terminada"),
+        "Cancelada": contarCon(lista, "estado", "Cancelada")
     };
+}
 
-    for (const tarea of lista) {
-        if (tarea.dificultad === "Facil") {
-            conteo["Facil"] = conteo["Facil"] + 1;
-        } else if (tarea.dificultad === "Medio") {
-            conteo["Medio"] = conteo["Medio"] + 1;
-        } else if (tarea.dificultad === "Dificil") {
-            conteo["Dificil"] = conteo["Dificil"] + 1;
-        }
-    }
-
-    return conteo;
+// Cuenta cuántas tareas hay en cada dificultad.
+function contarPorDificultad(lista) {
+    return {
+        "Facil": contarCon(lista, "dificultad", "Facil"),
+        "Medio": contarCon(lista, "dificultad", "Medio"),
+        "Dificil": contarCon(lista, "dificultad", "Dificil")
+    };
 }
 
 // Arma un objeto completo con totales, cantidades y porcentajes.

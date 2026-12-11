@@ -1,124 +1,74 @@
-// Copiamos el arreglo recibido en uno nuevo para no modificar el arreglo original
-// cada vez que el usuario ordena desde el menú.
-function copiarLista(lista) {
-    const copia = [];
-    for (const tarea of lista) {
-        copia.push(tarea);
-    }
-    return copia;
+// Todas las consultas reciben una lista de tareas ACTIVAS y devuelven una lista NUEVA con las que cumplen.
+// Son funciones PURAS: no modifican la lista original ni dependen de nada de afuera.
+// Usamos "filter" (función de orden superior) en vez de for + push: dice QUÉ queremos, no CÓMO recorrer.
+
+// Devuelve todas las tareas activas de prioridad alta (dificultad "Dificil").
+// La pregunta "¿es prioridad alta?" se la hacemos a la propia tarea (tarea.esPrioridadAlta()):
+// así el if/else desaparece de acá y la regla vive en un solo lugar (la clase Tarea).
+function obtenerTareasPrioridadAlta(listaActivas) {
+    return listaActivas.filter(tarea => tarea.esPrioridadAlta());
 }
 
-// Convierte la dificultad en un número para poder compararla de menor a mayor.
-function valorDificultad(dificultad) {
-    if (dificultad === "Facil") {
-        return 1;
-    } else if (dificultad === "Medio") {
-        return 2;
-    } else if (dificultad === "Dificil") {
-        return 3;
+// Extrae palabras significativas (de 4 o más letras) de un texto para buscar coincidencias.
+// Si el texto no es un texto, o está vacío, devuelve una lista vacía.
+function obtenerPalabrasClave(texto) {
+    if (typeof texto !== "string" || texto.trim() === "") {
+        return [];
+    }
+
+    return texto
+        .toLowerCase()                                  // todo a minúscula para comparar parejo
+        .replace(/[^a-záéíóúüñ0-9\s]/g, " ")            // los signos raros se cambian por espacios
+        .split(/\s+/)                                   // se corta en palabras donde haya espacios
+        .filter(palabra => palabra.length >= 4);        // nos quedamos solo con las de 4 letras o más
+}
+
+// Devuelve las tareas activas relacionadas a "tareaBase" (sin incluir a la misma tarea).
+// Criterio: comparte al menos una palabra clave del título, o comparten estado y dificultad.
+function obtenerTareasRelacionadas(listaActivas, tareaBase) {
+    const palabrasBase = obtenerPalabrasClave(tareaBase.titulo);
+
+    return listaActivas.filter(tarea => {
+        // La tarea de referencia no se relaciona consigo misma.
+        if (tarea.id === tareaBase.id) {
+            return false;
+        }
+
+        // Juntamos título y descripción de la candidata en un solo texto en minúscula.
+        const textoCandidato = (String(tarea.titulo) + " " + String(tarea.descripcion)).toLowerCase();
+
+        // "some" pregunta: ¿ALGUNA de las palabras clave aparece en el texto? (da true apenas encuentra una)
+        const comparteUnaPalabra = palabrasBase.some(palabra => textoCandidato.includes(palabra));
+
+        // Está relacionada si comparte una palabra clave, o si tiene el mismo estado Y la misma dificultad.
+        if (comparteUnaPalabra) {
+            return true;
+        } else if (tarea.estado === tareaBase.estado && tarea.dificultad === tareaBase.dificultad) {
+            return true;
+        } else {
+            return false;
+        }
+    });
+}
+
+// Devuelve todas las tareas activas cuya fecha de vencimiento ya pasó
+// y que todavía no están terminadas ni canceladas.
+// "fechaReferencia" es opcional: si no la pasan, se usa la fecha de hoy.
+// Pasarla por parámetro permite probar la función con una fecha fija (y que dé siempre lo mismo).
+function obtenerTareasVencidas(listaActivas, fechaReferencia) {
+    let ahora;
+    if (fechaReferencia) {
+        ahora = new Date(fechaReferencia);
     } else {
-        return 0;
-    }
-}
-
-// Ordena por título alfabéticamente (A -> Z) usando un intercambio simple con if / else.
-function ordenarPorTitulo(lista) {
-    const resultado = copiarLista(lista);
-
-    for (let i = 0; i < resultado.length; i++) {
-        for (let j = i + 1; j < resultado.length; j++) {
-            const tituloA = String(resultado[i].titulo).toLowerCase();
-            const tituloB = String(resultado[j].titulo).toLowerCase();
-
-            if (tituloA > tituloB) {
-                const aux = resultado[i];
-                resultado[i] = resultado[j];
-                resultado[j] = aux;
-            }
-        }
+        ahora = new Date();
     }
 
-    return resultado;
-}
-
-// Ordena por fecha de vencimiento (más próxima primero).
-// Si una tarea no tiene vencimiento (null), la mandamos al final.
-function ordenarPorVencimiento(lista) {
-    const resultado = copiarLista(lista);
-
-    for (let i = 0; i < resultado.length; i++) {
-        for (let j = i + 1; j < resultado.length; j++) {
-            const vencA = resultado[i].vencimiento;
-            const vencB = resultado[j].vencimiento;
-
-            if (vencA === null && vencB === null) {
-                // Ambas sin vencimiento: no se intercambian.
-            } else if (vencA === null) {
-                // La tarea i no tiene fecha y la j sí: i pasa después de j.
-                const aux = resultado[i];
-                resultado[i] = resultado[j];
-                resultado[j] = aux;
-            } else if (vencB === null) {
-                // La tarea i tiene fecha y la j no: i ya va antes que j.
-            } else {
-                const tiempoA = new Date(vencA).getTime();
-                const tiempoB = new Date(vencB).getTime();
-
-                if (tiempoA > tiempoB) {
-                    const aux = resultado[i];
-                    resultado[i] = resultado[j];
-                    resultado[j] = aux;
-                }
-            }
-        }
-    }
-
-    return resultado;
-}
-
-// Ordena por fecha de creación (de más antigua a más reciente).
-function ordenarPorCreacion(lista) {
-    const resultado = copiarLista(lista);
-
-    for (let i = 0; i < resultado.length; i++) {
-        for (let j = i + 1; j < resultado.length; j++) {
-            const creacionA = new Date(resultado[i].creacion).getTime();
-            const creacionB = new Date(resultado[j].creacion).getTime();
-
-            if (creacionA > creacionB) {
-                const aux = resultado[i];
-                resultado[i] = resultado[j];
-                resultado[j] = aux;
-            }
-        }
-    }
-
-    return resultado;
-}
-
-// Ordena por dificultad (Facil -> Medio -> Dificil).
-function ordenarPorDificultad(lista) {
-    const resultado = copiarLista(lista);
-
-    for (let i = 0; i < resultado.length; i++) {
-        for (let j = i + 1; j < resultado.length; j++) {
-            const difA = valorDificultad(resultado[i].dificultad);
-            const difB = valorDificultad(resultado[j].dificultad);
-
-            if (difA > difB) {
-                const aux = resultado[i];
-                resultado[i] = resultado[j];
-                resultado[j] = aux;
-            }
-        }
-    }
-
-    return resultado;
+    // La regla de "¿está vencida?" vive en la clase Tarea (tarea.estaVencida).
+    return listaActivas.filter(tarea => tarea.estaVencida(ahora));
 }
 
 module.exports = {
-    ordenarPorTitulo,
-    ordenarPorVencimiento,
-    ordenarPorCreacion,
-    ordenarPorDificultad
+    obtenerTareasPrioridadAlta,
+    obtenerTareasRelacionadas,
+    obtenerTareasVencidas
 };
