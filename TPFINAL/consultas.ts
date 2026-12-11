@@ -1,5 +1,8 @@
 import { Tarea } from "./Tarea";
 
+export interface ConsultaTareas {
+    ejecutar(activas: Tarea[]): Tarea[];
+}
 // Función PURA: devuelve todas las tareas activas de prioridad alta (dificultad "Dificil").
 export function obtenerTareasPrioridadAlta(listaActivas: Tarea[]): Tarea[] {
     return listaActivas.filter((tarea: Tarea) => tarea.esPrioridadAlta());

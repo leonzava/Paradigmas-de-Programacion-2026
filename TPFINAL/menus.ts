@@ -4,12 +4,7 @@ import { recorrerTareas, mostrarDetalle, mostrarEstadisticas } from "./mostrar";
 import { pedirTitulo } from "./agregarTarea";
 import { editarTarea } from "./editar";
 import { guardarTareas } from "./archivo";
-import {
-    ordenarPorTitulo,
-    ordenarPorVencimiento,
-    ordenarPorCreacion,
-    ordenarPorDificultad
-} from "./ordenar";
+import { aplicarOrden } from "./ordenar";
 import { obtenerEstadisticas } from "./estadisticas";
 import {
     obtenerTareasPrioridadAlta,
@@ -18,20 +13,7 @@ import {
 } from "./consultas";
 import { Tarea } from "./Tarea";
 
-// Aplica el criterio de ordenamiento elegido sobre una lista de tareas activas y devuelve un arreglo nuevo.
-function aplicarOrden(listaActivas: Tarea[], opcion: string): Tarea[] {
-    if (opcion === "1") {
-        return ordenarPorTitulo(listaActivas);
-    } else if (opcion === "2") {
-        return ordenarPorVencimiento(listaActivas);
-    } else if (opcion === "3") {
-        return ordenarPorCreacion(listaActivas);
-    } else if (opcion === "4") {
-        return ordenarPorDificultad(listaActivas);
-    } else {
-        return [...listaActivas];
-    }
-}
+
 
 // Pregunta cómo ordenar la lista de tareas activas antes de mostrarla y ejecuta el callback con el resultado.
 function elegirOrdenYContinuar(listaActivas: Tarea[], alTerminar: (ordenadas: Tarea[]) => void): void {

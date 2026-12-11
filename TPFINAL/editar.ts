@@ -5,7 +5,7 @@ import { guardarTareas } from "./archivo";
 import { Tarea } from "./Tarea";
 
 // Permite editar descripción, estado, dificultad y vencimiento de una tarea existente,
-// guardando los cambios en disco y actualizando ultimaEdicion.
+// delegando los cambios a los métodos de Tarea y guardando en disco.
 export function editarTarea(tarea: Tarea, volver: () => void): void {
     console.log(`\nEstás editando la tarea "${tarea.titulo}".`);
     console.log("Si deseas mantener el valor de un atributo, déjalo en blanco.");
@@ -16,9 +16,9 @@ export function editarTarea(tarea: Tarea, volver: () => void): void {
         (nuevaDescripcion: string) => {
             if (nuevaDescripcion !== "") {
                 if (nuevaDescripcion.trim() === "") {
-                    tarea.descripcion = "";
+                    tarea.cambiarDescripcion("");
                 } else {
-                    tarea.descripcion = nuevaDescripcion;
+                    tarea.cambiarDescripcion(nuevaDescripcion);
                 }
             }
 
@@ -27,13 +27,13 @@ export function editarTarea(tarea: Tarea, volver: () => void): void {
                 (nuevoEstado: string) => {
                     const letra = nuevoEstado.trim().toUpperCase();
                     if (letra === "P") {
-                        tarea.estado = "Pendiente";
+                        tarea.cambiarEstado("Pendiente");
                     } else if (letra === "E") {
-                        tarea.estado = "En Curso";
+                        tarea.cambiarEstado("En Curso");
                     } else if (letra === "T") {
-                        tarea.estado = "Terminada";
+                        tarea.cambiarEstado("Terminada");
                     } else if (letra === "C") {
-                        tarea.estado = "Cancelada";
+                        tarea.cambiarEstado("Cancelada");
                     } else if (letra !== "") {
                         console.log("Letra no reconocida, se mantiene el estado actual.");
                     }
@@ -43,11 +43,11 @@ export function editarTarea(tarea: Tarea, volver: () => void): void {
                         (nuevaDificultad: string) => {
                             const difLimpia = nuevaDificultad.trim();
                             if (difLimpia === "1") {
-                                tarea.dificultad = "Facil";
+                                tarea.cambiarDificultad("Facil");
                             } else if (difLimpia === "2") {
-                                tarea.dificultad = "Medio";
+                                tarea.cambiarDificultad("Medio");
                             } else if (difLimpia === "3") {
-                                tarea.dificultad = "Dificil";
+                                tarea.cambiarDificultad("Dificil");
                             } else if (difLimpia !== "") {
                                 console.log("Opción no reconocida, se mantiene la dificultad actual.");
                             }
@@ -68,17 +68,16 @@ export function editarTarea(tarea: Tarea, volver: () => void): void {
                                 `4. Vencimiento actual: ${vencimientoActualTexto}. Nuevo vencimiento (DD/MM/AAAA) o un espacio (" ") para quitar: `,
                                 (nuevoVencimiento: string) => {
                                     if (nuevoVencimiento === " ") {
-                                        tarea.vencimiento = null;
+                                        tarea.cambiarVencimiento(null);
                                     } else if (nuevoVencimiento.trim() !== "") {
                                         const fecha = parsearFecha(nuevoVencimiento);
                                         if (fecha !== null) {
-                                            tarea.vencimiento = fecha;
+                                            tarea.cambiarVencimiento(fecha);
                                         } else {
                                             console.log("Fecha inválida, se mantiene el vencimiento actual.");
                                         }
                                     }
 
-                                    tarea.ultimaEdicion = new Date();
                                     guardarTareas(listaDeTareas);
                                     console.log("\n¡Datos guardados!\n");
                                     volver();

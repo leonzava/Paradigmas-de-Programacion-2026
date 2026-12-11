@@ -2,77 +2,133 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Tarea = void 0;
 const crypto_1 = require("crypto");
-// Clase que representa una tarea dentro de la aplicación y encapsula sus reglas.
+// Clase que representa una tarea y protege el cambio de sus datos internos.
 class Tarea {
     constructor(datos) {
         if (typeof datos.id === "string" && datos.id.trim() !== "") {
-            this.id = datos.id;
+            this._id = datos.id;
         }
         else {
-            this.id = (0, crypto_1.randomUUID)();
+            this._id = (0, crypto_1.randomUUID)();
         }
-        this.titulo = datos.titulo;
+        this._titulo = datos.titulo;
         if (datos.descripcion !== undefined) {
-            this.descripcion = datos.descripcion;
+            this._descripcion = datos.descripcion;
         }
         else {
-            this.descripcion = "";
+            this._descripcion = "";
         }
         if (datos.estado !== undefined) {
-            this.estado = datos.estado;
+            this._estado = datos.estado;
         }
         else {
-            this.estado = "Pendiente";
+            this._estado = "Pendiente";
         }
         if (datos.dificultad !== undefined) {
-            this.dificultad = datos.dificultad;
+            this._dificultad = datos.dificultad;
         }
         else {
-            this.dificultad = "Facil";
+            this._dificultad = "Facil";
         }
         if (datos.creacion !== undefined) {
-            this.creacion = datos.creacion;
+            this._creacion = datos.creacion;
         }
         else {
-            this.creacion = new Date();
+            this._creacion = new Date();
         }
         if (datos.ultimaEdicion !== undefined) {
-            this.ultimaEdicion = datos.ultimaEdicion;
+            this._ultimaEdicion = datos.ultimaEdicion;
         }
         else {
-            this.ultimaEdicion = new Date();
+            this._ultimaEdicion = new Date();
         }
         if (datos.vencimiento !== undefined) {
-            this.vencimiento = datos.vencimiento;
+            this._vencimiento = datos.vencimiento;
         }
         else {
-            this.vencimiento = null;
+            this._vencimiento = null;
         }
         if (datos.eliminada !== undefined) {
-            this.eliminada = datos.eliminada;
+            this._eliminada = datos.eliminada;
         }
         else {
-            this.eliminada = false;
+            this._eliminada = false;
         }
         if (datos.eliminadaEn !== undefined) {
-            this.eliminadaEn = datos.eliminadaEn;
+            this._eliminadaEn = datos.eliminadaEn;
         }
         else {
-            this.eliminadaEn = null;
+            this._eliminadaEn = null;
         }
     }
+    // --- Getters: lectura controlada desde otros módulos ---
+    get id() {
+        return this._id;
+    }
+    get titulo() {
+        return this._titulo;
+    }
+    get descripcion() {
+        return this._descripcion;
+    }
+    get estado() {
+        return this._estado;
+    }
+    get dificultad() {
+        return this._dificultad;
+    }
+    get creacion() {
+        return this._creacion;
+    }
+    get ultimaEdicion() {
+        return this._ultimaEdicion;
+    }
+    get vencimiento() {
+        return this._vencimiento;
+    }
+    get eliminada() {
+        return this._eliminada;
+    }
+    get eliminadaEn() {
+        return this._eliminadaEn;
+    }
+    // --- Métodos que modifican estado y actualizan ultimaEdicion ---
+    cambiarTitulo(nuevoTitulo) {
+        const limpio = nuevoTitulo.trim();
+        if (limpio !== "") {
+            this._titulo = limpio;
+            this._ultimaEdicion = new Date();
+        }
+    }
+    cambiarDescripcion(nuevaDescripcion) {
+        this._descripcion = nuevaDescripcion;
+        this._ultimaEdicion = new Date();
+    }
+    cambiarEstado(nuevoEstado) {
+        this._estado = nuevoEstado;
+        this._ultimaEdicion = new Date();
+    }
+    cambiarDificultad(nuevaDificultad) {
+        this._dificultad = nuevaDificultad;
+        this._ultimaEdicion = new Date();
+    }
+    cambiarVencimiento(nuevoVencimiento) {
+        this._vencimiento = nuevoVencimiento;
+        this._ultimaEdicion = new Date();
+    }
+    // --- Consultas y eliminación lógica ---
     // Método PURO: indica si la tarea no fue eliminada lógicamente.
     estaActiva() {
-        if (this.eliminada === false) {
+        if (this._eliminada === false) {
             return true;
         }
         else {
             return false;
         }
     }
-    // Método PURO: en este TP, prioridad alta equivale a dificultad "Dificil".
+    // Método PURO: prioridad alta equivale a dificultad "Dificil".
     esPrioridadAlta() {
-        if (this.dificultad === "Dificil") {
+        if (this._dificultad === "Dificil") {
             return true;
         }
         else {
@@ -81,14 +137,14 @@ class Tarea {
     }
     // Método PURO: evalúa si la tarea está vencida respecto de una fecha "ahora" recibida.
     estaVencida(ahora) {
-        if (this.vencimiento === null || this.vencimiento === undefined) {
+        if (this._vencimiento === null || this._vencimiento === undefined) {
             return false;
         }
-        else if (this.estado === "Terminada" || this.estado === "Cancelada") {
+        else if (this._estado === "Terminada" || this._estado === "Cancelada") {
             return false;
         }
         else {
-            const fechaVenc = new Date(this.vencimiento);
+            const fechaVenc = new Date(this._vencimiento);
             const tiempoVenc = fechaVenc.getTime();
             const tiempoAhora = ahora.getTime();
             if (isNaN(tiempoVenc) || isNaN(tiempoAhora)) {
@@ -102,12 +158,12 @@ class Tarea {
             }
         }
     }
-    // Método IMPURO: marca la tarea como eliminada lógicamente y actualiza sus marcas de tiempo.
+    // Método IMPURO: marca la tarea como eliminada lógicamente y actualiza marcas de tiempo.
     eliminar() {
         const ahora = new Date();
-        this.eliminada = true;
-        this.eliminadaEn = ahora;
-        this.ultimaEdicion = ahora;
+        this._eliminada = true;
+        this._eliminadaEn = ahora;
+        this._ultimaEdicion = ahora;
     }
 }
 exports.Tarea = Tarea;

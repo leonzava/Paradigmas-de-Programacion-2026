@@ -6,7 +6,7 @@ const fechas_1 = require("./fechas");
 const tareas_1 = require("./tareas");
 const archivo_1 = require("./archivo");
 // Permite editar descripción, estado, dificultad y vencimiento de una tarea existente,
-// guardando los cambios en disco y actualizando ultimaEdicion.
+// delegando los cambios a los métodos de Tarea y guardando en disco.
 function editarTarea(tarea, volver) {
     console.log(`\nEstás editando la tarea "${tarea.titulo}".`);
     console.log("Si deseas mantener el valor de un atributo, déjalo en blanco.");
@@ -14,25 +14,25 @@ function editarTarea(tarea, volver) {
     rl_1.rl.question(`1. Descripción actual: "${tarea.descripcion}". Nueva descripción: `, (nuevaDescripcion) => {
         if (nuevaDescripcion !== "") {
             if (nuevaDescripcion.trim() === "") {
-                tarea.descripcion = "";
+                tarea.cambiarDescripcion("");
             }
             else {
-                tarea.descripcion = nuevaDescripcion;
+                tarea.cambiarDescripcion(nuevaDescripcion);
             }
         }
         rl_1.rl.question(`2. Estado actual: ${tarea.estado}. Nuevo estado ([P]endiente / [E]n curso / [T]erminada / [C]ancelada): `, (nuevoEstado) => {
             const letra = nuevoEstado.trim().toUpperCase();
             if (letra === "P") {
-                tarea.estado = "Pendiente";
+                tarea.cambiarEstado("Pendiente");
             }
             else if (letra === "E") {
-                tarea.estado = "En Curso";
+                tarea.cambiarEstado("En Curso");
             }
             else if (letra === "T") {
-                tarea.estado = "Terminada";
+                tarea.cambiarEstado("Terminada");
             }
             else if (letra === "C") {
-                tarea.estado = "Cancelada";
+                tarea.cambiarEstado("Cancelada");
             }
             else if (letra !== "") {
                 console.log("Letra no reconocida, se mantiene el estado actual.");
@@ -40,13 +40,13 @@ function editarTarea(tarea, volver) {
             rl_1.rl.question(`3. Dificultad actual: ${tarea.dificultad}. Nueva dificultad ([1] Fácil / [2] Medio / [3] Difícil): `, (nuevaDificultad) => {
                 const difLimpia = nuevaDificultad.trim();
                 if (difLimpia === "1") {
-                    tarea.dificultad = "Facil";
+                    tarea.cambiarDificultad("Facil");
                 }
                 else if (difLimpia === "2") {
-                    tarea.dificultad = "Medio";
+                    tarea.cambiarDificultad("Medio");
                 }
                 else if (difLimpia === "3") {
-                    tarea.dificultad = "Dificil";
+                    tarea.cambiarDificultad("Dificil");
                 }
                 else if (difLimpia !== "") {
                     console.log("Opción no reconocida, se mantiene la dificultad actual.");
@@ -66,18 +66,17 @@ function editarTarea(tarea, volver) {
                 }
                 rl_1.rl.question(`4. Vencimiento actual: ${vencimientoActualTexto}. Nuevo vencimiento (DD/MM/AAAA) o un espacio (" ") para quitar: `, (nuevoVencimiento) => {
                     if (nuevoVencimiento === " ") {
-                        tarea.vencimiento = null;
+                        tarea.cambiarVencimiento(null);
                     }
                     else if (nuevoVencimiento.trim() !== "") {
                         const fecha = (0, fechas_1.parsearFecha)(nuevoVencimiento);
                         if (fecha !== null) {
-                            tarea.vencimiento = fecha;
+                            tarea.cambiarVencimiento(fecha);
                         }
                         else {
                             console.log("Fecha inválida, se mantiene el vencimiento actual.");
                         }
                     }
-                    tarea.ultimaEdicion = new Date();
                     (0, archivo_1.guardarTareas)(tareas_1.listaDeTareas);
                     console.log("\n¡Datos guardados!\n");
                     volver();

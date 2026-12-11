@@ -10,24 +10,6 @@ const archivo_1 = require("./archivo");
 const ordenar_1 = require("./ordenar");
 const estadisticas_1 = require("./estadisticas");
 const consultas_1 = require("./consultas");
-// Aplica el criterio de ordenamiento elegido sobre una lista de tareas activas y devuelve un arreglo nuevo.
-function aplicarOrden(listaActivas, opcion) {
-    if (opcion === "1") {
-        return (0, ordenar_1.ordenarPorTitulo)(listaActivas);
-    }
-    else if (opcion === "2") {
-        return (0, ordenar_1.ordenarPorVencimiento)(listaActivas);
-    }
-    else if (opcion === "3") {
-        return (0, ordenar_1.ordenarPorCreacion)(listaActivas);
-    }
-    else if (opcion === "4") {
-        return (0, ordenar_1.ordenarPorDificultad)(listaActivas);
-    }
-    else {
-        return [...listaActivas];
-    }
-}
 // Pregunta cómo ordenar la lista de tareas activas antes de mostrarla y ejecuta el callback con el resultado.
 function elegirOrdenYContinuar(listaActivas, alTerminar) {
     console.log("\n=== ORDENAR TAREAS ACTIVAS ===");
@@ -45,7 +27,7 @@ function elegirOrdenYContinuar(listaActivas, alTerminar) {
             opcion === "2" ||
             opcion === "3" ||
             opcion === "4") {
-            const ordenadas = aplicarOrden(listaActivas, opcion);
+            const ordenadas = (0, ordenar_1.aplicarOrden)(listaActivas, opcion);
             alTerminar(ordenadas);
         }
         else {
