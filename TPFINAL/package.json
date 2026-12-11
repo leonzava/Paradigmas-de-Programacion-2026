@@ -1,0 +1,16 @@
+{
+  "name": "tpfinal",
+  "version": "1.0.0",
+  "description": "Lista de tareas - Trabajo final de PdP",
+  "main": "index.js",
+  "scripts": {
+    "start": "ts-node index.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
