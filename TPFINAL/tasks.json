@@ -1,884 +1,1178 @@
 [
   {
+    "id": "f01b097b-c45b-4516-b984-ed9c9e4841a0",
     "titulo": "Diseñar algoritmo de ordenamiento",
     "descripcion": "Implementar y comparar bubble sort y quicksort.",
     "estado": "PENDING",
     "creacion": "2025-10-01T09:00:00",
     "ultimaEdicion": "2025-10-01T09:00:00",
     "vencimiento": "2025-10-15T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "a981ab6f-b44a-4e7f-8804-dc348dfc8ebd",
     "titulo": "Configurar red local IPv4",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-10-02T10:30:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "6f93f6be-c0a9-4b18-a5fc-7a7fe46be45e",
     "titulo": "Crear API RESTful en Node.js",
     "descripcion": "Debe incluir rutas GET, POST, PUT y DELETE.",
     "estado": "FINISHED",
     "creacion": "2025-09-28T14:45:00",
     "ultimaEdicion": "2025-10-03T11:00:00",
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "1d4ab58d-299e-46f1-bb05-650bba3b7f7e",
     "titulo": "Simular circuito lógico con compuertas AND y OR",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-10-04T08:15:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-10-20T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "ab49ffa5-be38-4260-9a66-b2903b0273b3",
     "titulo": "Documentar estructura de datos Árbol Binario",
     "descripcion": "Explicar inserción, búsqueda y recorrido in-order.",
     "estado": "CANCELED",
     "creacion": "2025-09-30T16:00:00",
     "ultimaEdicion": "2025-10-01T12:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "68ee3951-ce29-4e53-b3ca-138def07a1bb",
     "titulo": "Implementar búsqueda binaria",
     "descripcion": "Función en Java que reciba un arreglo ordenado y un valor objetivo.",
     "estado": "PENDING",
     "creacion": "2025-10-05T10:00:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-10-18T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "376a8c57-0676-49f9-a990-d7d99f360ec5",
     "titulo": "Simular protocolo TCP",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-10-06T11:30:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "ef0d5807-0656-49a5-a9c5-f0fb45515bab",
     "titulo": "Crear diagrama de flujo para login",
     "descripcion": "Debe incluir validación de usuario y contraseña.",
     "estado": "FINISHED",
     "creacion": "2025-09-25T09:00:00",
     "ultimaEdicion": "2025-09-26T10:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "2d512df7-afba-4549-8c40-a5d6e42dc7e1",
     "titulo": "Analizar complejidad de algoritmo de búsqueda lineal",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-10-07T08:45:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-10-21T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "fe7b736a-d1e5-4d12-be20-f3af59875eb6",
     "titulo": "Configurar servidor DHCP",
     "descripcion": "Asignación automática de IPs en red local.",
     "estado": "CANCELED",
     "creacion": "2025-09-29T14:00:00",
     "ultimaEdicion": "2025-10-01T09:00:00",
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "3ff10605-a012-4b17-af5a-a2ee0dd12a7f",
     "titulo": "Crear simulador de pila",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-10-08T10:00:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-10-22T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "6f882486-14d1-4372-bfab-4a7d85aae771",
     "titulo": "Diseñar base de datos para biblioteca",
     "descripcion": "Debe incluir libros, autores y préstamos.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-10-09T11:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "7474c53b-a6cb-4775-9c86-77626687fc08",
     "titulo": "Implementar validación de formularios en HTML",
     "descripcion": null,
     "estado": "FINISHED",
     "creacion": "2025-09-27T13:00:00",
     "ultimaEdicion": "2025-09-28T14:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "0c4e23aa-91fb-4560-ac11-a6ebd6259e7f",
     "titulo": "Simular algoritmo de Dijkstra",
     "descripcion": "Encontrar el camino más corto en un grafo.",
     "estado": "PENDING",
     "creacion": "2025-10-10T09:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-10-25T23:59:00",
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "478319b7-3f7b-4bfc-933a-36ea01a1e2f2",
     "titulo": "Crear estructura de datos Cola",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-10-11T10:15:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "3fae0793-5f1e-417c-a2e3-0b9ab66b6d87",
     "titulo": "Diseñar interfaz gráfica para calculadora",
     "descripcion": "Debe incluir operaciones básicas.",
     "estado": "FINISHED",
     "creacion": "2025-09-26T15:00:00",
     "ultimaEdicion": "2025-09-27T10:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "26d610a5-fb7e-4320-91d4-3ae77ac243cf",
     "titulo": "Configurar NAT en router doméstico",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-10-12T08:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-10-26T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "9bdb3d38-c6f2-45e7-9ac2-9b49afc7702e",
     "titulo": "Crear documentación técnica de proyecto",
     "descripcion": "Debe incluir objetivos, herramientas y resultados.",
     "estado": "CANCELED",
     "creacion": "2025-09-28T16:00:00",
     "ultimaEdicion": "2025-10-02T12:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "428dfd6d-308c-4735-b7d2-a632698f93fb",
     "titulo": "Simular red con topología estrella",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-10-13T09:00:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-10-27T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "453bf9d7-87d2-478a-9c14-30d6feac0ce1",
     "titulo": "Implementar CRUD en PHP",
     "descripcion": "Debe incluir conexión a MySQL.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-10-14T10:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "3c05b0df-8b68-4a4a-8421-1982f1ed94f5",
     "titulo": "Crear script de backup automático",
     "descripcion": null,
     "estado": "FINISHED",
     "creacion": "2025-09-29T11:00:00",
     "ultimaEdicion": "2025-09-30T12:00:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "c9eb61b4-fcc9-44a2-b432-6a052d60584b",
     "titulo": "Diseñar lógica de semáforo con Arduino",
     "descripcion": "Usar LEDs y temporizador.",
     "estado": "PENDING",
     "creacion": "2025-10-15T08:45:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-10-28T23:59:00",
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "57fa0a5d-89a9-42d9-a878-2ad013a45b7d",
     "titulo": "Simular ataque de denegación de servicio",
     "descripcion": null,
     "estado": "CANCELED",
     "creacion": "2025-09-30T14:00:00",
     "ultimaEdicion": "2025-10-01T15:00:00",
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "17af2d57-3131-4e42-8f60-fb7af01845c3",
     "titulo": "Crear plantilla de informe técnico",
     "descripcion": "Debe incluir portada, índice y conclusiones.",
     "estado": "PENDING",
     "creacion": "2025-10-16T09:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-10-29T23:59:00",
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "c251cd52-afd8-4329-92e5-f944fab986c1",
     "titulo": "Diseñar sistema de login con sesiones",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-10-17T10:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "4dc56bcb-439b-40ed-9334-a098d4251a51",
     "titulo": "Crear dashboard con gráficos en JavaScript",
     "descripcion": "Usar Chart.js para representar datos de ventas.",
     "estado": "FINISHED",
     "creacion": "2025-10-18T09:00:00",
     "ultimaEdicion": "2025-10-19T10:00:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "9a481a99-6f05-4036-8242-97b14a26b20f",
     "titulo": "Simular red con topología en anillo",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-10-19T10:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-10-30T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "f0d84264-b67e-4b58-a437-9f2f8dc51b0e",
     "titulo": "Crear script de instalación automática",
     "descripcion": "Debe instalar dependencias y configurar entorno.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-10-20T11:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "603518d6-0f76-4918-8685-b8ca42af5e2f",
     "titulo": "Diseñar lógica de semáforo peatonal",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-10-21T08:45:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-01T23:59:00",
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "a872e139-c005-490c-833e-204f86a5e1fa",
     "titulo": "Documentar funciones de módulo de seguridad",
     "descripcion": "Incluir firma digital y cifrado.",
     "estado": "CANCELED",
     "creacion": "2025-10-22T09:30:00",
     "ultimaEdicion": "2025-10-23T10:00:00",
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "64a6ac9b-b7b0-482d-b4a0-f41d6ddbebef",
     "titulo": "Simular red con topología árbol",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-10-23T10:15:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-02T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "8348e61b-cd5b-4a7c-9dc6-00fe23cb2bd0",
     "titulo": "Implementar login con tokens JWT",
     "descripcion": "Debe incluir expiración y verificación.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-10-24T11:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "f28926a6-7a18-40b6-8c2f-e29bc04610d7",
     "titulo": "Crear simulador de memoria RAM",
     "descripcion": null,
     "estado": "FINISHED",
     "creacion": "2025-10-25T09:00:00",
     "ultimaEdicion": "2025-10-26T10:00:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "ab9c0cbb-ed5e-40fb-8cd5-7cf813c1b023",
     "titulo": "Diseñar lógica de control de acceso",
     "descripcion": "Usar RFID y base de datos.",
     "estado": "PENDING",
     "creacion": "2025-10-26T10:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-03T23:59:00",
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "568079c1-289a-40f1-bd9f-5e585e635681",
     "titulo": "Configurar servidor web Apache",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-10-27T11:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "c2969a07-91b9-4405-a97b-6afe4cc57420",
     "titulo": "Crear simulador de cola circular",
     "descripcion": "Debe permitir inserción y extracción.",
     "estado": "FINISHED",
     "creacion": "2025-10-28T08:45:00",
     "ultimaEdicion": "2025-10-29T09:30:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "d384cbba-2d54-4adb-8e3c-6331b1a94b27",
     "titulo": "Diseñar sistema de reservas online",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-10-29T09:00:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-04T23:59:00",
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "16d774f1-630c-4cda-b5fc-8214ecc41717",
     "titulo": "Documentar arquitectura cliente-servidor",
     "descripcion": "Incluir ejemplos y diagramas.",
     "estado": "CANCELED",
     "creacion": "2025-10-30T10:00:00",
     "ultimaEdicion": "2025-10-31T11:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "f709f48e-10ad-4667-a506-df0186a968b1",
     "titulo": "Simular red con topología mixta",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-10-31T11:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-05T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "fb7e98ed-3d6c-40cc-a1e3-c1a5c49dbea8",
     "titulo": "Crear sistema de autenticación con OAuth2",
     "descripcion": "Debe incluir scopes y refresh tokens.",
-    "estado": "IN-PROGRESS",
+    "estado": "FINISHED",
     "creacion": "2025-11-01T08:30:00",
-    "ultimaEdicion": null,
+    "ultimaEdicion": "2026-12-11T13:58:43",
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "f2349f4c-e987-4ca5-b7e1-e5f8e27d3f43",
     "titulo": "Diseñar lógica de control de temperatura",
     "descripcion": null,
     "estado": "FINISHED",
     "creacion": "2025-11-02T09:00:00",
     "ultimaEdicion": "2025-11-03T10:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "96fc11ab-c606-4025-8567-e33d476f7bf1",
     "titulo": "Configurar servidor FTP",
     "descripcion": "Permitir acceso anónimo y autenticado.",
     "estado": "PENDING",
     "creacion": "2025-11-03T10:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-06T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "26278429-3edc-49b2-8aa9-a67f3763c797",
     "titulo": "Crear simulador de árbol AVL",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-11-04T11:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "c0d75510-4c5b-44e9-9020-2b6780e3a96f",
     "titulo": "Diseñar sistema de control de inventario",
     "descripcion": "Debe incluir alertas de stock bajo.",
     "estado": "FINISHED",
     "creacion": "2025-11-05T08:45:00",
     "ultimaEdicion": "2025-11-06T09:30:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "6605f709-250c-493a-b2a9-4a05f4931bc8",
     "titulo": "Simular red con topología bus",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-11-06T09:00:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-07T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "4b078f72-283c-4234-bfe7-e27b5507d4e8",
     "titulo": "Documentar protocolo HTTP",
     "descripcion": "Incluir métodos y códigos de estado.",
     "estado": "CANCELED",
     "creacion": "2025-11-07T10:00:00",
     "ultimaEdicion": "2025-11-08T11:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "49fbbd12-8b8d-47c9-a6fc-deaaab2888c9",
     "titulo": "Crear simulador de heap binario",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-11-08T11:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-09T23:59:00",
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "920b9d07-b2d1-4776-b80d-a364ae20d902",
     "titulo": "Diseñar lógica de control de humedad",
     "descripcion": "Usar sensor y actuador.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-11-09T08:30:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "f363389a-8e83-42c7-ac42-d703ce430ac5",
     "titulo": "Configurar servidor DNS",
-    "descripcion": null,
-    "estado": "FINISHED",
+    "descripcion": "Hola",
+    "estado": "IN-PROGRESS",
     "creacion": "2025-11-10T09:00:00",
-    "ultimaEdicion": "2025-11-11T10:00:00",
-    "vencimiento": null,
-    "dificultad": 2
+    "ultimaEdicion": "2026-12-11T16:15:03",
+    "vencimiento": "2026-12-21T00:00:00",
+    "dificultad": 2,
+    "eliminada": true,
+    "eliminadaEn": "2026-12-11T16:15:03"
   },
   {
+    "id": "81177be1-72e5-465c-858e-08736e2b3220",
     "titulo": "Crear simulador de grafo dirigido",
     "descripcion": "Debe permitir ciclos y pesos.",
     "estado": "PENDING",
     "creacion": "2025-11-11T10:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-12T23:59:00",
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "334b12b5-01c1-4545-914e-6bdb1cc45760",
     "titulo": "Diseñar lógica de control de iluminación",
     "descripcion": "Usar sensor de luz y relé.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-11-12T09:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "65609ebf-c45e-4091-b131-ac4f019c047d",
     "titulo": "Configurar servidor proxy",
     "descripcion": null,
     "estado": "FINISHED",
     "creacion": "2025-11-13T10:00:00",
     "ultimaEdicion": "2025-11-14T11:00:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "67bfe5f0-d763-468e-9f2f-6c40d235b5be",
     "titulo": "Crear simulador de árbol B",
     "descripcion": "Debe permitir inserción, búsqueda y eliminación.",
     "estado": "PENDING",
     "creacion": "2025-11-14T11:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-15T23:59:00",
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "fb46d2cb-5814-48ba-84f5-5ffcc28bb5e9",
     "titulo": "Diseñar sistema de control de acceso RFID",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-11-15T08:30:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "49abf36f-9f68-41fe-a64d-8757c3f51087",
     "titulo": "Documentar protocolo TCP/IP",
     "descripcion": "Incluir capas y funciones.",
     "estado": "CANCELED",
     "creacion": "2025-11-16T09:00:00",
     "ultimaEdicion": "2025-11-17T10:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "de1c8d3b-de9a-452c-8a18-7dc1b62f30ad",
     "titulo": "Simular red con topología híbrida",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-11-17T10:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-18T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "85705138-db04-4dce-98f3-d53ace393011",
     "titulo": "Crear sistema de autenticación biométrica",
     "descripcion": "Usar huella digital.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-11-18T11:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "edd97ce5-0921-4248-9fae-2518ea171d3e",
     "titulo": "Diseñar lógica de control de velocidad",
     "descripcion": null,
     "estado": "FINISHED",
     "creacion": "2025-11-19T08:45:00",
     "ultimaEdicion": "2025-11-20T09:30:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "cb3c7f9f-3f14-4794-b1aa-101bc55ff64c",
     "titulo": "Configurar servidor de correo electrónico",
     "descripcion": "Usar SMTP y POP3.",
     "estado": "PENDING",
     "creacion": "2025-11-20T09:00:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-21T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "be203e18-2adb-445a-b323-992860c4209f",
     "titulo": "Crear simulador de árbol rojo-negro",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-11-21T10:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "9341dcf6-fef3-49bf-996b-2f4442386f9b",
     "titulo": "Diseñar sistema de control de riego",
     "descripcion": "Usar sensor de humedad y válvula.",
     "estado": "FINISHED",
     "creacion": "2025-11-22T11:30:00",
     "ultimaEdicion": "2025-11-23T12:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "59cc0f37-7801-4d8d-8acf-2fd0ee6e00c9",
     "titulo": "Simular red con topología mesh",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-11-23T08:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-24T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "96db91e7-3bfc-4c38-9656-21c100a3f81c",
     "titulo": "Documentar protocolo UDP",
     "descripcion": "Incluir características y diferencias con TCP.",
     "estado": "CANCELED",
     "creacion": "2025-11-24T09:00:00",
     "ultimaEdicion": "2025-11-25T10:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "ea7877b1-04f8-4446-96f8-b8ca7d13be13",
     "titulo": "Crear simulador de grafo no dirigido",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-11-25T10:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-26T23:59:00",
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "38c8dbad-f1f3-46c7-80c1-69f67a0f0280",
     "titulo": "Diseñar lógica de control de presión",
     "descripcion": "Usar sensor y válvula.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-11-26T11:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "c69914b3-a019-4455-ad77-c917bac3f38e",
     "titulo": "Configurar servidor NTP",
     "descripcion": null,
     "estado": "FINISHED",
     "creacion": "2025-11-27T08:45:00",
     "ultimaEdicion": "2025-11-28T09:30:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "11b39d8e-7df4-4bb5-9e85-f73f1b66a2b4",
     "titulo": "Crear simulador de árbol binario de búsqueda",
     "descripcion": "Debe permitir recorrido in-order.",
     "estado": "PENDING",
     "creacion": "2025-11-28T09:00:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-11-29T23:59:00",
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "4e80ac69-745c-4ad0-bb9c-72c058a54514",
     "titulo": "Diseñar sistema de control de temperatura ambiente",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-11-29T10:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "f458ab31-8ad4-457b-a6d5-cc7f5a942228",
     "titulo": "Documentar arquitectura de microservicios",
     "descripcion": "Incluir ventajas y ejemplos.",
     "estado": "CANCELED",
     "creacion": "2025-11-30T11:30:00",
     "ultimaEdicion": "2025-12-01T12:00:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "b7945048-c18f-48ce-96e9-ec5d54c330de",
     "titulo": "Simular red con topología punto a punto",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-12-01T08:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-12-02T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "fdab9e08-5cb9-4db0-974b-88fbc7b615b6",
     "titulo": "Crear sistema de autenticación con PIN",
     "descripcion": "Debe incluir bloqueo por intentos fallidos.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-12-02T09:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "e51bcb1a-f94a-428b-b529-277048a2620d",
     "titulo": "Diseñar lógica de control de ventilación",
     "descripcion": null,
     "estado": "FINISHED",
     "creacion": "2025-12-03T10:00:00",
     "ultimaEdicion": "2025-12-04T11:00:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "ff1da112-839e-4243-ba0f-0d53837b8b88",
     "titulo": "Configurar servidor SSH",
     "descripcion": "Permitir acceso remoto seguro.",
     "estado": "PENDING",
     "creacion": "2025-12-04T11:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-12-05T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "37cb25a1-5e60-4284-bf1f-3710a4dbbf58",
     "titulo": "Crear simulador de árbol ternario",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-12-05T08:30:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "5f2838f6-354a-447c-9826-11c00184a41d",
     "titulo": "Diseñar sistema de control de acceso por código QR",
     "descripcion": "Debe incluir escaneo y validación.",
     "estado": "FINISHED",
     "creacion": "2025-12-06T09:00:00",
     "ultimaEdicion": "2025-12-07T10:00:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "6fbb7edc-1b5a-449a-8f7a-e053eb6cb8ff",
     "titulo": "Simular red con topología cliente-servidor",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-12-07T10:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-12-08T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "5bf9b877-0ca3-4be1-8101-5ae521ceac52",
     "titulo": "Crear sistema de autenticación con reconocimiento facial",
     "descripcion": "Debe incluir entrenamiento y verificación.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-12-08T11:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "c4c021b6-02aa-43fb-bd7a-8d3f8461e970",
     "titulo": "Diseñar lógica de control de nivel de agua",
     "descripcion": null,
     "estado": "FINISHED",
     "creacion": "2025-12-09T08:45:00",
     "ultimaEdicion": "2025-12-10T09:30:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "ea4b6f5c-2d8c-4307-918e-2935c84381fe",
     "titulo": "Configurar servidor VPN",
     "descripcion": "Permitir conexión remota segura.",
     "estado": "PENDING",
     "creacion": "2025-12-10T09:00:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-12-11T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "4ec59b71-449c-4739-890f-b5a397dec60d",
     "titulo": "Crear simulador de grafo ponderado",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-12-11T10:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "7b4f1861-83da-4a30-9244-6aa037d71ced",
     "titulo": "Diseñar sistema de control de acceso por tarjeta",
     "descripcion": "Debe incluir lectura y registro.",
     "estado": "FINISHED",
     "creacion": "2025-12-12T11:30:00",
     "ultimaEdicion": "2025-12-13T12:00:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "43fafbe7-8b26-4654-ad34-3771a05e73e9",
     "titulo": "Simular red con topología distribuida",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-12-13T08:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-12-14T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "8adbdf5a-0377-4d12-b64f-3a5e5a2a92b0",
     "titulo": "Documentar protocolo ICMP",
     "descripcion": "Incluir funciones y tipos de mensajes.",
     "estado": "CANCELED",
     "creacion": "2025-12-14T09:00:00",
     "ultimaEdicion": "2025-12-15T10:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "bf91ef4e-0a11-4ae1-af66-5f8cbe485a09",
     "titulo": "Crear simulador de árbol binario balanceado",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-12-15T10:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-12-16T23:59:00",
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "f8a88265-4f9c-4648-98ff-072b87d1b2e6",
     "titulo": "Diseñar lógica de control de energía solar",
     "descripcion": "Usar paneles y sensores.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-12-16T11:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "bd0be243-2f1b-4bc7-8ff2-8f9e85f73712",
     "titulo": "Configurar servidor de base de datos PostgreSQL",
     "descripcion": null,
     "estado": "FINISHED",
     "creacion": "2025-12-17T08:45:00",
     "ultimaEdicion": "2025-12-18T09:30:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "f02e9166-88ab-4b1e-ae4a-c2d89c72d17d",
     "titulo": "Crear simulador de grafo dirigido acíclico",
     "descripcion": "Debe permitir ordenamiento topológico.",
     "estado": "PENDING",
     "creacion": "2025-12-18T09:00:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-12-19T23:59:00",
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "1f40a28b-6866-4f71-9dc1-d63ca591eb6f",
     "titulo": "Diseñar sistema de control de acceso por huella",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-12-19T10:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "07b3b599-f530-4bc6-93db-91544f036545",
     "titulo": "Documentar arquitectura de sistemas distribuidos",
     "descripcion": "Incluir ejemplos y ventajas.",
     "estado": "CANCELED",
     "creacion": "2025-12-20T11:30:00",
     "ultimaEdicion": "2025-12-21T12:00:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "4de5b0a8-6628-4640-80fe-8a9d91bc5b33",
     "titulo": "Simular red con topología lógica",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-12-21T08:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-12-22T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "a0faac90-b9b8-44f6-a97c-f9b410b2fcc1",
     "titulo": "Crear sistema de autenticación con código único",
     "descripcion": "Debe incluir expiración y reenvío.",
     "estado": "IN-PROGRESS",
     "creacion": "2025-12-22T09:00:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "d2307007-e9c1-4396-957d-cc55b06a6d30",
     "titulo": "Diseñar lógica de control de carga eléctrica",
     "descripcion": null,
     "estado": "FINISHED",
     "creacion": "2025-12-23T10:00:00",
     "ultimaEdicion": "2025-12-24T11:00:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "f00e716e-21de-4f02-9b40-72cb460f15f8",
     "titulo": "Configurar servidor de archivos Samba",
     "descripcion": "Permitir acceso compartido en red local.",
     "estado": "PENDING",
     "creacion": "2025-12-24T11:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-12-25T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "8a5ad2dc-7be0-4e81-9a18-9bd226146804",
     "titulo": "Crear simulador de árbol binario completo",
     "descripcion": null,
     "estado": "IN-PROGRESS",
     "creacion": "2025-12-25T08:30:00",
     "ultimaEdicion": null,
     "vencimiento": null,
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "737ce356-01a0-4204-8588-3dd7ad52fdad",
     "titulo": "Diseñar sistema de control de acceso por NFC",
     "descripcion": "Debe incluir lectura y validación.",
     "estado": "FINISHED",
     "creacion": "2025-12-26T09:00:00",
     "ultimaEdicion": "2025-12-27T10:00:00",
     "vencimiento": null,
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "267cf746-2d26-4da3-b179-46b5f6461277",
     "titulo": "Simular red con topología física",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-12-27T10:30:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-12-28T23:59:00",
-    "dificultad": 2
+    "dificultad": 2,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "708107a4-e26f-499e-b5fd-02eb19dc9e88",
     "titulo": "Documentar protocolo ARP",
     "descripcion": "Incluir resolución de direcciones.",
     "estado": "CANCELED",
     "creacion": "2025-12-28T11:00:00",
     "ultimaEdicion": "2025-12-29T12:00:00",
     "vencimiento": null,
-    "dificultad": 1
+    "dificultad": 1,
+    "eliminada": false,
+    "eliminadaEn": null
   },
   {
+    "id": "ce99f9e1-1431-47dc-87c5-5dce23ef4436",
     "titulo": "Crear simulador de árbol binario perfecto",
     "descripcion": null,
     "estado": "PENDING",
     "creacion": "2025-12-29T08:45:00",
     "ultimaEdicion": null,
     "vencimiento": "2025-12-30T23:59:00",
-    "dificultad": 3
+    "dificultad": 3,
+    "eliminada": false,
+    "eliminadaEn": null
   }
 ]

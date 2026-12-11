@@ -1,40 +1,39 @@
-// Traemos la clase Tarea: ahora las tareas se crean con "new Tarea(...)" en vez de armar un objeto suelto.
-const { Tarea } = require("./Tarea.js");
-
-// Crea una tarea nueva. Mantiene los mismos parámetros de siempre, así agregarTarea.js no se entera del cambio.
-// Los datos que no pasamos (id, creacion, ultimaEdicion, eliminada, eliminadaEn) los completa el constructor de Tarea.
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.listaDeTareas = void 0;
+exports.crearTarea = crearTarea;
+exports.agregarTarea = agregarTarea;
+exports.eliminarTareaLogica = eliminarTareaLogica;
+exports.obtenerTareasActivas = obtenerTareasActivas;
+const Tarea_1 = require("./Tarea");
+// Arreglo principal de tareas cargadas en memoria durante la ejecución.
+exports.listaDeTareas = [];
+// Crea una nueva instancia de Tarea con valores por defecto explícitos.
 function crearTarea(titulo, descripcion = "", estado = "Pendiente", dificultad = "Facil", vencimiento = null) {
-    return new Tarea({ titulo, descripcion, estado, dificultad, vencimiento });
+    return new Tarea_1.Tarea({
+        titulo: titulo,
+        descripcion: descripcion,
+        estado: estado,
+        dificultad: dificultad,
+        vencimiento: vencimiento
+    });
 }
-
-// Agrega una tarea a la lista (modifica la lista que le pasan: es una función impura).
+// Función IMPURA: agrega una tarea a la lista recibida.
 function agregarTarea(lista, tarea) {
     lista.push(tarea);
 }
-
-// Elimina lógicamente la tarea que tenga ese id (no la saca de la lista, solo la marca).
-// "find" recorre la lista y devuelve la PRIMERA tarea que cumple la condición, o undefined si no hay ninguna.
-// Antes esto era un for que revisaba todas; ahora la tarea se marca a sí misma con tarea.eliminar().
+// Función IMPURA: busca la tarea por id y la marca como eliminada lógicamente.
 function eliminarTareaLogica(lista, idTarea) {
-    const tarea = lista.find(t => t.id === idTarea);
-    if (tarea !== undefined) {
-        tarea.eliminar();
+    const encontrada = lista.find((tarea) => tarea.id === idTarea);
+    if (encontrada === undefined) {
+        return false;
+    }
+    else {
+        encontrada.eliminar();
+        return true;
     }
 }
-
-// Devuelve una lista NUEVA solo con las tareas que no fueron eliminadas (no toca la original).
-// "filter" se queda con las tareas para las que la condición da true. Es una función PURA.
+// Función PURA: devuelve una lista nueva solo con las tareas no eliminadas lógicamente.
 function obtenerTareasActivas(lista) {
-    return lista.filter(tarea => tarea.estaActiva());
+    return lista.filter((tarea) => tarea.estaActiva());
 }
-
-const listaDeTareas = [];
-
-module.exports = {
-    crearTarea,
-    agregarTarea,
-    eliminarTareaLogica,
-    obtenerTareasActivas,
-    listaDeTareas
-};
-//PROGRAMACION FUNCIONAL: Agregando la creacion con ID utilizando randomUUID y ya teniendo new date() estamos haciendo que la funcion deje de ser Pura, ya que en cada llamado tendremos un resultado diferente aunque los argumentos sean iguales!

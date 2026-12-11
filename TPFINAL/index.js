@@ -1,31 +1,21 @@
-const { leerTareas } = require("./archivo.js");
-const { tareaValida } = require("./validar.js");
-const { traducirTarea } = require("./traducir.js");
-const { listaDeTareas } = require("./tareas.js");
-
-const datos = leerTareas();
-
-if (datos === null) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const archivo_1 = require("./archivo");
+const validar_1 = require("./validar");
+const traducir_1 = require("./traducir");
+const tareas_1 = require("./tareas");
+const menus_1 = require("./menus");
+// Punto de entrada de la aplicación: carga, valida y traduce las tareas desde tasks.json.
+const datosLeidos = (0, archivo_1.leerTareas)();
+if (datosLeidos === null) {
     console.log("No se puede iniciar la app sin el archivo de tareas.");
-} else {
-    // 1) Quedarse con las tareas que pasan el control.
-    const validas = datos.filter(tareaValida);
-
-    // 2) Contar cuántas se descartaron.
-    const descartadas = datos.length - validas.length;
-
-    // 3) Traducir cada tarea válida al formato de la app.
-    const traducidas = validas.map(traducirTarea);
-
-    // 4) Pasarlas a la lista que usa el menú.
-    // CAMBIO: antes era un for que hacía push una por una. Los "..." (spread) "desparraman" la lista
-    // en elementos sueltos, y push los agrega a todos juntos de una sola vez.
-    listaDeTareas.push(...traducidas);
-
-    // 5) Mostrar el resumen.
-    console.log(`Se cargaron ${validas.length} de ${datos.length} tareas (${descartadas} descartadas).`);
-    console.log(`En la lista del menú hay: ${listaDeTareas.length}\n`);   // <-- línea de control
-
-    const { menuPrincipal } = require("./menus.js");
-    menuPrincipal();
+}
+else {
+    const validas = datosLeidos.filter(validar_1.tareaValida);
+    const descartadas = datosLeidos.length - validas.length;
+    const traducidas = validas.map((registro) => (0, traducir_1.traducirTarea)(registro));
+    tareas_1.listaDeTareas.push(...traducidas);
+    console.log(`Se cargaron ${validas.length} de ${datosLeidos.length} tareas (${descartadas} descartadas).`);
+    console.log(`En la lista del menú hay: ${tareas_1.listaDeTareas.length}\n`);
+    (0, menus_1.menuPrincipal)();
 }

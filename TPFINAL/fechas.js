@@ -1,46 +1,54 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.parsearFecha = parsearFecha;
+// Convierte un texto con formato DD/MM/AAAA o DD-MM-AAAA en un objeto Date válido.
+// Si el formato es incorrecto o la fecha no existe en el calendario (ej.: 30/02), devuelve null.
 function parsearFecha(texto) {
-    const partes = texto.trim().split(/[\/-]/);
-    //texto.trim() saca espacios al principio y al final
-    //.split(/[\/-]/) corta el texto donde haya / o -
-
-    if (partes.length !== 3) return null;
-
-    //si no hay 3 partes, no es una fecha valida, obliga que sea xx/xx/xxxx
-
-    const [dia, mes, anio] = partes.map(Number);
-
-    // partes.map(Number) convierte cada parte a numero, si no puede devuelve NaN
-
-    if (
-        !Number.isInteger(dia) ||
-        !Number.isInteger(mes) ||
-        !Number.isInteger(anio)
-
-        // aca basciamente revisa si un num es entero!
-    ) {
-        return null; // si alguna parte no es un numero entero, devuelve null
-    }
-
-    if (mes < 1 || mes > 12 || dia < 1 || dia > 31) {
-        return null;
-
-        //filtro rapido pa ver si el mes y el dia estan en rango, si no, devuelve null
-    }
-
-    const fecha = new Date(anio, mes - 1, dia);
-    if (isNaN(fecha.getTime())) return null;
-
-    // verifica que el señor JS no haya desbordado el día o el mes xd (ej. 30/02 -> 02/03)
-    if (
-        fecha.getFullYear() !== anio ||
-        fecha.getMonth() !== mes - 1 ||
-        fecha.getDate() !== dia
-    ) {
+    if (typeof texto !== "string") {
         return null;
     }
-
-    return fecha;
+    else {
+        const limpio = texto.trim();
+        if (limpio === "") {
+            return null;
+        }
+        else {
+            const partes = limpio.split(/[\/-]/);
+            if (partes.length !== 3) {
+                return null;
+            }
+            else {
+                const diaTexto = partes[0];
+                const mesTexto = partes[1];
+                const anioTexto = partes[2];
+                const dia = Number(diaTexto);
+                const mes = Number(mesTexto);
+                const anio = Number(anioTexto);
+                if (!Number.isInteger(dia) ||
+                    !Number.isInteger(mes) ||
+                    !Number.isInteger(anio)) {
+                    return null;
+                }
+                else if (mes < 1 || mes > 12 || dia < 1 || dia > 31) {
+                    return null;
+                }
+                else {
+                    const fecha = new Date(anio, mes - 1, dia);
+                    const marcasTiempo = fecha.getTime();
+                    if (Number.isNaN(marcasTiempo)) {
+                        return null;
+                    }
+                    else if (fecha.getFullYear() !== anio ||
+                        fecha.getMonth() !== mes - 1 ||
+                        fecha.getDate() !== dia) {
+                        // Evita que JavaScript desborde fechas inexistentes (por ejemplo 30/02 -> 02/03).
+                        return null;
+                    }
+                    else {
+                        return fecha;
+                    }
+                }
+            }
+        }
+    }
 }
-module.exports = { parsearFecha };
-
-//JS solo toma las fechas validas, si le das una fecha invalida, la convierte a otra fecha valida, por eso casos como 30/02 se convierten a 02/03..... y eso NOO es lo que queremos, por eso hacemos la verificacion final de que el dia, mes y año sean los mismos que los que pusimos al crear la fecha, fino señores

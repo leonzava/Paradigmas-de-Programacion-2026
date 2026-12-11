@@ -1,127 +1,124 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.fechaValida = fechaValida;
+exports.dificultadValida = dificultadValida;
+exports.estadoValido = estadoValido;
+exports.tituloValido = tituloValido;
+exports.descripcionValida = descripcionValida;
+exports.tareaValida = tareaValida;
+const DIFICULTADES_VALIDAS = [1, 2, 3];
+const ESTADOS_VALIDOS = [
+    "PENDING",
+    "IN-PROGRESS",
+    "FINISHED",
+    "CANCELED"
+];
+// Verifica si un texto puede convertirse en una fecha válida.
 function fechaValida(texto) {
-    // Tiene que ser un texto que se pueda convertir a fecha. Si no es un texto, devuelve false.
-    // Si es un texto, lo convertimos a fecha. Si no se puede convertir, devuelve false.
-    // Si se puede convertir, devuelve true.
-    // Si no lo es, devuelve false, porque no se puede convertir a fecha.
-
-    if(typeof texto !== "string") {
+    if (typeof texto !== "string") {
         return false;
     }
-       const fecha = new Date(texto);
-    if (isNaN(fecha.getTime())) {
+    else if (texto.trim() === "") {
         return false;
-    }       
-    return true;
-
-    
+    }
+    else {
+        const fecha = new Date(texto);
+        if (Number.isNaN(fecha.getTime())) {
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
 }
-
-// Dificultad válida: 1, 2 o 3. Cualquier otro valor es inválido.
-const DIFICULTADES_VALIDAS = [1,2,3];
-
-
+// Verifica si la dificultad del archivo es 1, 2 o 3.
 function dificultadValida(dificultad) {
-    if (DIFICULTADES_VALIDAS.includes(dificultad)) {
+    if (typeof dificultad !== "number") {
+        return false;
+    }
+    else if (DIFICULTADES_VALIDAS.includes(dificultad)) {
         return true;
-    }else {
+    }
+    else {
         return false;
     }
 }
-
-
-// Estado válido: "PENDING", "IN-PROGRESS", "FINISHED", "CANCELED". Cualquier otro valor es inválido.
-const ESTADOS_VALIDOS = ["PENDING", "IN-PROGRESS", "FINISHED", "CANCELED"];
-
+// Verifica si el estado del archivo es uno de los estados permitidos en el JSON.
 function estadoValido(estado) {
-
-    if (ESTADOS_VALIDOS.includes(estado)) {
+    if (typeof estado !== "string") {
+        return false;
+    }
+    else if (ESTADOS_VALIDOS.includes(estado)) {
         return true;
-    } else {
+    }
+    else {
         return false;
     }
 }
-
+// Verifica que el título sea texto no vacío y de hasta 100 caracteres.
 function tituloValido(titulo) {
-    // 1) Tiene que ser un texto asi si es un número, etc.etc.etc, no sirve.
     if (typeof titulo !== "string") {
         return false;
     }
-
-    // 2) No puede estar vacío ni tener solo espacios.
-    if (titulo.trim() === "") {
+    else if (titulo.trim() === "") {
         return false;
     }
-
-    // 3) Máximo 100 caracteres.
-    if (titulo.length > 100) {
+    else if (titulo.length > 100) {
         return false;
     }
-
-    return true;
+    else {
+        return true;
+    }
 }
-
+// Verifica que la descripción sea null o un texto de hasta 500 caracteres.
 function descripcionValida(descripcion) {
-    // 1) null significa "sin descripción", y eso está permitido.
     if (descripcion === null) {
         return true;
     }
-
-    // 2) Si hay algo, tiene que ser un texto.
-    if (typeof descripcion !== "string") {
+    else if (typeof descripcion !== "string") {
         return false;
     }
-
-    // 3) Máximo 500 caracteres.
-    if (descripcion.length > 500) {
+    else if (descripcion.length > 500) {
         return false;
     }
-
-    return true;
+    else {
+        return true;
+    }
 }
-
-
+// Verifica que un objeto leído del archivo cumpla con la estructura mínima válida de TareaArchivo.
 function tareaValida(tarea) {
-    // ¿es un objeto? Si es null o un texto, no se puede revisar.
-    // Si no es un objeto, devuelve false.
-    // Si es un objeto, revisa cada propiedad con las funciones anteriores.
-    // Si alguna falla, devuelve false. Si todas pasan, devuelve true.
-    
-    if (typeof tarea !== "object" || tarea === null) { 
-        return false; 
-    }
-    if (!tituloValido(tarea.titulo)) {
+    if (typeof tarea !== "object" || tarea === null) {
         return false;
     }
-
-    if (!descripcionValida(tarea.descripcion)) {
-        return false;
+    else {
+        const registro = tarea;
+        if (!tituloValido(registro.titulo)) {
+            return false;
+        }
+        else if (!descripcionValida(registro.descripcion)) {
+            return false;
+        }
+        else if (!estadoValido(registro.estado)) {
+            return false;
+        }
+        else if (!dificultadValida(registro.dificultad)) {
+            return false;
+        }
+        else if (!fechaValida(registro.creacion)) {
+            return false;
+        }
+        else if (registro.ultimaEdicion !== null &&
+            registro.ultimaEdicion !== undefined &&
+            !fechaValida(registro.ultimaEdicion)) {
+            return false;
+        }
+        else if (registro.vencimiento !== null &&
+            registro.vencimiento !== undefined &&
+            !fechaValida(registro.vencimiento)) {
+            return false;
+        }
+        else {
+            return true;
+        }
     }
-    if (!estadoValido(tarea.estado)) {
-        return false;
-    }
-    if (!dificultadValida(tarea.dificultad)) {
-        return false;
-    }
-    if (!fechaValida(tarea.creacion)) {
-        return false;
-    }
-    if (tarea.ultimaEdicion !== null && !fechaValida(tarea.ultimaEdicion)) {
-        return false;
-    }
-    if (tarea.vencimiento !== null && !fechaValida(tarea.vencimiento)) {
-        return false;
-    }
-    return true;
 }
-
-    // 1) titulo: obligatorio -> tituloValido(tarea.titulo)
-    // 2) descripcion: puede ser null -> descripcionValida(tarea.descripcion)
-    // 3) estado -> estadoValido(tarea.estado)
-    // 4) dificultad -> dificultadValida(tarea.dificultad)
-    // 5) creacion: obligatoria -> fechaValida(tarea.creacion)
-    // 6) ultimaEdicion: si NO es null, tiene que pasar fechaValida
-    // 7) vencimiento: si NO es null, tiene que pasar fechaValida
-    //
-    // Cada uno: si falla, return false. Si pasan todos, return true.
-
-module.exports = { tituloValido, descripcionValida, estadoValido, dificultadValida, fechaValida, tituloValido, descripcionValida, estadoValido, dificultadValida, fechaValida, tareaValida};
