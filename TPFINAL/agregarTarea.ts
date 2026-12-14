@@ -4,7 +4,7 @@ import { crearTarea, agregarTarea, listaDeTareas } from "./tareas";
 import { guardarTareas } from "./archivo";
 import { DificultadApp, EstadoApp } from "./tipos";
 
-// Solicita el título obligatorio y continúa hacia la descripción.
+/** Pide el título, que es obligatorio, y sigue con la descripción. */
 export function pedirTitulo(): void {
     rl.question("Ingrese el título de la nueva tarea: ", (titulo: string) => {
         if (titulo.trim() === "") {
@@ -14,7 +14,13 @@ export function pedirTitulo(): void {
             pedirDescripcion(titulo);
         }
     });
+
 }
+
+/**
+ * Pide la descripción y sigue con el estado.
+ * @param titulo Título ya ingresado.
+ */
 
 // Solicita una descripción opcional y continúa hacia el estado.
 function pedirDescripcion(titulo: string): void {
@@ -30,6 +36,11 @@ function pedirDescripcion(titulo: string): void {
         }
     );
 }
+/**
+ * Pide el estado y sigue con la dificultad.
+ * @param titulo Título ingresado.
+ * @param descripcion Descripción ingresada.
+ */
 
 // Solicita el estado inicial de la tarea y continúa hacia la dificultad.
 function pedirEstado(titulo: string, descripcion: string): void {
@@ -61,6 +72,12 @@ function pedirEstado(titulo: string, descripcion: string): void {
         }
     });
 }
+/**
+ * Pide la dificultad y sigue con el vencimiento.
+ * @param titulo Título ingresado.
+ * @param descripcion Descripción ingresada.
+ * @param estado Estado elegido.
+ */
 
 // Solicita la dificultad inicial de la tarea y continúa hacia el vencimiento.
 function pedirDificultad(titulo: string, descripcion: string, estado: EstadoApp): void {
@@ -88,6 +105,13 @@ function pedirDificultad(titulo: string, descripcion: string, estado: EstadoApp)
         }
     });
 }
+/**
+ * Pide el vencimiento, crea la tarea, la guarda y vuelve al menú.
+ * @param titulo Título ingresado.
+ * @param descripcion Descripción ingresada.
+ * @param estado Estado elegido.
+ * @param dificultad Dificultad elegida.
+ */
 
 // Solicita un vencimiento opcional, crea y guarda la tarea, y vuelve al menú principal.
 function pedirVencimiento(

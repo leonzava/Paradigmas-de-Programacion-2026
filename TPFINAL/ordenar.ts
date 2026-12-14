@@ -1,15 +1,12 @@
 import { Tarea } from "./Tarea";
 import { DificultadApp } from "./tipos";
 
-/**
- * Contrato común para cualquier criterio de ordenamiento de tareas.
- * Toda clase que implemente esta interfaz debe devolver una lista nueva sin mutar la original.
- */
+/** Contrato que cumplen todos los criterios de orden. */
 export interface CriterioOrden {
     ordenar(lista: Tarea[]): Tarea[];
 }
 
-// Tabla de pesos numéricos para ordenar dificultades de menor a mayor.
+/** Valor numérico de cada dificultad. */
 const PESO_DIFICULTAD: Record<DificultadApp, number> = {
     "Facil": 1,
     "Medio": 2,
@@ -17,7 +14,13 @@ const PESO_DIFICULTAD: Record<DificultadApp, number> = {
 };
 
 
+/** Ordena por título, de la A a la Z. */
 export class OrdenarPorTitulo implements CriterioOrden {
+    /**
+     * Función pura.
+     * @param lista Tareas a ordenar.
+     * @returns Una copia ordenada; la original no cambia.
+     */
     public ordenar(lista: Tarea[]): Tarea[] {
     const copia: Tarea[] = [...lista];
 
@@ -36,7 +39,13 @@ Si tu función devuelve cero (0), .sort() dice: "cero -> no hay diferencia, dej�
 
 Si tu función devuelve un número positivo (por ejemplo +50), .sort() dice: "positivo -> el primero (a) va después que el segundo (b)". */
 
+/** Ordena de la tarea más antigua a la más nueva. */
 export class OrdenPorCreacion implements CriterioOrden {
+    /**
+     * Función pura.
+     * @param lista Tareas a ordenar.
+     * @returns Una copia ordenada; la original no cambia.
+     */
     public ordenar(lista: Tarea[]): Tarea[] {
         // 1. Hacemos una copia de la lista para no tocar la original
         const copia = [...lista];
@@ -59,7 +68,13 @@ export class OrdenPorCreacion implements CriterioOrden {
 }
 
 
+/** Ordena de la más fácil a la más difícil. */
 export class OrdenPorDificultad implements CriterioOrden {
+    /**
+     * Función pura.
+     * @param lista Tareas a ordenar.
+     * @returns Una copia ordenada; la original no cambia.
+     */
     public ordenar(lista: Tarea[]): Tarea[] {
         // 1. Copiamos la lista para no modificar el arreglo original
         const copia = [...lista];
@@ -77,9 +92,13 @@ export class OrdenPorDificultad implements CriterioOrden {
     }
 }
 
+/** Ordena por vencimiento; las que no tienen van al final. */
 export class OrdenPorVencimiento implements CriterioOrden {
-    // Método auxiliar privado: convierte una fecha en número (milisegundos).
-    // Si no hay fecha válida, devuelve un número enorme para mandarla al final.
+    /**
+     * Función pura.
+     * @param tarea Tarea a evaluar.
+     * @returns El vencimiento en milisegundos, o un número enorme.
+     */
     private obtenerValorVencimiento(tarea: Tarea): number {
         const vencimiento = tarea.vencimiento;
 
@@ -97,6 +116,11 @@ export class OrdenPorVencimiento implements CriterioOrden {
         return milisegundos;
     }
 
+    /**
+     * Función pura.
+     * @param lista Tareas a ordenar.
+     * @returns Una copia ordenada; la original no cambia.
+     */
     public ordenar(lista: Tarea[]): Tarea[] {
         // 1. Copiamos la lista para no mutar el arreglo original
         const copia = [...lista];
@@ -115,7 +139,7 @@ export class OrdenPorVencimiento implements CriterioOrden {
 }
 
 
-// Diccionario que relaciona cada opción del menú con su clase de estrategia
+/** Relaciona cada opción del menú con su criterio. */
 const CRITERIOS_ORDEN: Record<string, CriterioOrden> = {
 
     "1": new OrdenarPorTitulo(),
@@ -125,8 +149,11 @@ const CRITERIOS_ORDEN: Record<string, CriterioOrden> = {
 };
 
 /**
- * Aplica el criterio de ordenamiento elegido mediante polimorfismo.
- * Si la opción no existe o es "0", devuelve una copia sin reordenar.
+ * Aplica el criterio elegido usando polimorfismo.
+ * Función pura.
+ * @param listaActivas Tareas a ordenar.
+ * @param opcion Opción del menú.
+ * @returns Lista nueva; sin cambios de orden si la opción no existe.
  */
 export function aplicarOrden(listaActivas: Tarea[], opcion: string): Tarea[] {
     const criterio: CriterioOrden | undefined = CRITERIOS_ORDEN[opcion];

@@ -1,12 +1,17 @@
 import * as readline from "readline";
 
-// Instancia única de readline para interactuar por consola con entrada/salida estándar.
+/** Única interfaz de lectura por consola. */
 export const rl: readline.Interface = readline.createInterface({
     input: process.stdin,
     output: process.stdout
 });
 
-// Envuelve rl.question manteniendo la firma explícita de texto y callback.
+/**
+ * Hace una pregunta por consola (declarada, todavía sin uso).
+ * Función impura: usa la consola.
+ * @param texto Pregunta.
+ * @param callback Recibe la respuesta.
+ */
 export function preguntar(texto: string, callback: (respuesta: string) => void): void {
     rl.question(texto, callback);
 }

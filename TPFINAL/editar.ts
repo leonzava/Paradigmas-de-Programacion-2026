@@ -90,3 +90,8 @@ export function editarTarea(tarea: Tarea, volver: () => void): void {
         }
     );
 }
+/**
+ * Pregunta campo por campo, aplica los cambios y guarda.
+ * @param tarea Tarea a editar.
+ * @param volver Función que se ejecuta al terminar.
+ */

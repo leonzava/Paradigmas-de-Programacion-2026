@@ -1,14 +1,23 @@
 import { Tarea } from "./Tarea";
 
+/** Forma común de una consulta (declarada, todavía sin uso). */
 export interface ConsultaTareas {
     ejecutar(activas: Tarea[]): Tarea[];
 }
-// Función PURA: devuelve todas las tareas activas de prioridad alta (dificultad "Dificil").
+/**
+ * Función pura.
+ * @param listaActivas Tareas activas.
+ * @returns Las de dificultad "Dificil".
+ */
 export function obtenerTareasPrioridadAlta(listaActivas: Tarea[]): Tarea[] {
     return listaActivas.filter((tarea: Tarea) => tarea.esPrioridadAlta());
 }
 
-// Extrae palabras significativas (de 4 o más caracteres) de un texto.
+/**
+ * Función pura.
+ * @param texto Texto a separar.
+ * @returns Sus palabras de 4 o más letras, en minúscula.
+ */
 function obtenerPalabrasClave(texto: string): string[] {
     if (typeof texto !== "string") {
         return [];
@@ -27,8 +36,14 @@ function obtenerPalabrasClave(texto: string): string[] {
     }
 }
 
-// Función PURA: devuelve las tareas activas relacionadas a "tareaBase" (sin incluirla a ella misma).
-// Relaciona si comparten al menos una palabra clave del título o si comparten estado y dificultad.
+/**
+ * Relacionadas: contienen una palabra del título base,
+ * o tienen el mismo estado y dificultad.
+ * Función pura.
+ * @param listaActivas Tareas activas.
+ * @param tareaBase Tarea de referencia.
+ * @returns Las relacionadas, sin la base.
+ */
 export function obtenerTareasRelacionadas(listaActivas: Tarea[], tareaBase: Tarea): Tarea[] {
     const palabrasBase: string[] = obtenerPalabrasClave(tareaBase.titulo);
 
@@ -59,7 +74,13 @@ export function obtenerTareasRelacionadas(listaActivas: Tarea[], tareaBase: Tare
     });
 }
 
-// Función PURA: devuelve las tareas activas vencidas respecto de "fechaReferencia" (o la fecha actual).
+/**
+ * Filtra las tareas vencidas.
+ * Es pura solo si recibe la fecha; si no, usa la hora actual.
+ * @param listaActivas Tareas activas.
+ * @param fechaReferencia Fecha de comparación.
+ * @returns Las vencidas.
+ */
 export function obtenerTareasVencidas(listaActivas: Tarea[], fechaReferencia?: Date): Tarea[] {
     let ahora: Date;
     if (fechaReferencia !== undefined) {

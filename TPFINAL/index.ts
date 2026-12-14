@@ -1,3 +1,8 @@
+
+/**
+ * @file Punto de entrada: lee, valida y traduce las tareas, y abre el menú.
+ */
+
 import { leerTareas } from "./archivo";
 import { tareaValida } from "./validar";
 import { traducirTarea } from "./traducir";
@@ -6,7 +11,7 @@ import { menuPrincipal } from "./menus";
 import { Tarea } from "./Tarea";
 import { TareaArchivo } from "./tipos";
 
-// Punto de entrada de la aplicación: carga, valida y traduce las tareas desde tasks.json.
+/** Punto de entrada de la aplicación: carga, valida y traduce las tareas desde tasks.json. */
 const datosLeidos: unknown[] | null = leerTareas();
 
 if (datosLeidos === null) {

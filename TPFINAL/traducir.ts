@@ -34,7 +34,12 @@ const DIFICULTADES_A_ARCHIVO: Record<DificultadApp, DificultadArchivo> = {
     "Dificil": 3
 };
 
-// IDA: convierte un objeto TareaArchivo leído del JSON en una instancia de Tarea para la app.
+/**
+ * Convierte un registro del archivo en una Tarea.
+ * Función impura: genera un ID si falta.
+ * @param origen Registro ya validado.
+ * @returns La tarea.
+ */
 export function traducirTarea(origen: TareaArchivo): Tarea {
     let id: string;
     if (typeof origen.id === "string" && origen.id.trim() !== "") {
@@ -94,7 +99,11 @@ export function traducirTarea(origen: TareaArchivo): Tarea {
     });
 }
 
-// Agrega un cero adelante cuando un número tiene un solo dígito (por ejemplo: 5 -> "05").
+/**
+ * Función pura.
+ * @param numero Número a formatear.
+ * @returns El número como texto de al menos dos dígitos.
+ */
 function dosDigitos(numero: number): string {
     if (numero < 10) {
         return "0" + String(numero);
@@ -103,7 +112,11 @@ function dosDigitos(numero: number): string {
     }
 }
 
-// Convierte una Date en texto local formato AAAA-MM-DDTHH:MM:SS sin sufijo Z.
+/**
+ * Función pura.
+ * @param fecha Fecha a convertir.
+ * @returns Texto AAAA-MM-DDTHH:MM:SS en hora local.
+ */
 function fechaATexto(fecha: Date): string {
     const anio = fecha.getFullYear();
     const mes = dosDigitos(fecha.getMonth() + 1);
@@ -115,7 +128,12 @@ function fechaATexto(fecha: Date): string {
     return `${anio}-${mes}-${dia}T${horas}:${minutos}:${segundos}`;
 }
 
-// VUELTA: convierte una instancia de Tarea al formato plano listo para serializar en JSON.
+/**
+ * Convierte una Tarea al formato del archivo.
+ * Función impura: genera un ID si falta.
+ * @param tarea Tarea a convertir.
+ * @returns El registro listo para guardar.
+ */
 export function traducirParaArchivo(tarea: Tarea): TareaArchivo {
     let id: string;
     if (typeof tarea.id === "string" && tarea.id.trim() !== "") {

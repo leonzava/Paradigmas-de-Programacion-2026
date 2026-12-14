@@ -1,5 +1,9 @@
-// Convierte un texto con formato DD/MM/AAAA o DD-MM-AAAA en un objeto Date válido.
-// Si el formato es incorrecto o la fecha no existe en el calendario (ej.: 30/02), devuelve null.
+/**
+ * Convierte DD/MM/AAAA o DD-MM-AAAA en una fecha.
+ * Función pura.
+ * @param texto Texto ingresado.
+ * @returns La fecha, o null si es inválida o no existe.
+ */
 export function parsearFecha(texto: string): Date | null {
     if (typeof texto !== "string") {
         return null;

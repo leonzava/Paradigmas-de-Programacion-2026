@@ -1,10 +1,19 @@
 import { Tarea } from "./Tarea";
 import { DificultadApp, EstadoApp } from "./tipos";
 
-// Arreglo principal de tareas cargadas en memoria durante la ejecución.
+/** Arreglo principal de tareas cargadas en memoria durante la ejecución. */
 export const listaDeTareas: Tarea[] = [];
 
-// Crea una nueva instancia de Tarea con valores por defecto explícitos.
+/**
+ * Crea una tarea nueva.
+ * Función impura: genera un ID y fechas que cambian en cada llamada.
+ * @param titulo Título.
+ * @param descripcion Descripción opcional.
+ * @param estado Estado inicial.
+ * @param dificultad Dificultad inicial.
+ * @param vencimiento Fecha límite, o null.
+ * @returns La tarea creada.
+ */
 export function crearTarea(
     titulo: string,
     descripcion: string = "",
@@ -21,12 +30,23 @@ export function crearTarea(
     });
 }
 
-// Función IMPURA: agrega una tarea a la lista recibida.
+/**
+ * Agrega una tarea al final de la lista.
+ * Función impura: modifica la lista recibida.
+ * @param lista Lista a modificar.
+ * @param tarea Tarea a agregar.
+ */
 export function agregarTarea(lista: Tarea[], tarea: Tarea): void {
     lista.push(tarea);
 }
 
-// Función IMPURA: busca la tarea por id y la marca como eliminada lógicamente.
+/**
+ * Busca una tarea por id y la elimina lógicamente.
+ * Función impura: modifica la tarea encontrada.
+ * @param lista Lista donde buscar.
+ * @param idTarea Identificador.
+ * @returns true si la encontró.
+ */
 export function eliminarTareaLogica(lista: Tarea[], idTarea: string): boolean {
     const encontrada = lista.find((tarea: Tarea) => tarea.id === idTarea);
 
@@ -38,7 +58,12 @@ export function eliminarTareaLogica(lista: Tarea[], idTarea: string): boolean {
     }
 }
 
-// Función PURA: devuelve una lista nueva solo con las tareas no eliminadas lógicamente.
+/**
+ * Filtra las tareas no eliminadas.
+ * Función pura: devuelve una lista nueva sin cambiar la original.
+ * @param lista Todas las tareas.
+ * @returns Las tareas activas.
+ */
 export function obtenerTareasActivas(lista: Tarea[]): Tarea[] {
     return lista.filter((tarea: Tarea) => tarea.estaActiva());
 }

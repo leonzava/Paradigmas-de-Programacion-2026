@@ -1,7 +1,11 @@
 import { Tarea } from "./Tarea";
 import { DificultadApp, EstadisticasTareas } from "./tipos";
 
-// Devuelve una representación visual de estrellas según la dificultad de la tarea.
+/**
+ * Función pura.
+ * @param dificultad Dificultad.
+ * @returns Las estrellas que la representan.
+ */
 function obtenerIconoDificultad(dificultad: DificultadApp): string {
     if (dificultad === "Medio") {
         return "★★☆";
@@ -12,7 +16,11 @@ function obtenerIconoDificultad(dificultad: DificultadApp): string {
     }
 }
 
-// Imprime una lista numerada de títulos de tareas.
+/**
+ * Imprime los títulos numerados.
+ * Función impura: escribe en pantalla.
+ * @param lista Tareas.
+ */
 export function recorrerTareas(lista: Tarea[]): void {
     if (lista.length === 0) {
         console.log("No hay tareas para mostrar.");
@@ -23,7 +31,11 @@ export function recorrerTareas(lista: Tarea[]): void {
     }
 }
 
-// Imprime el detalle completo de una tarea con validaciones explícitas para campos opcionales o fechas.
+/**
+ * Imprime todos los datos de una tarea.
+ * Función impura: escribe en pantalla.
+ * @param tarea Tarea a mostrar.
+ */
 export function mostrarDetalle(tarea: Tarea): void {
     let descripcionTexto: string;
     if (typeof tarea.descripcion === "string" && tarea.descripcion.trim() !== "") {
@@ -68,7 +80,11 @@ export function mostrarDetalle(tarea: Tarea): void {
     console.log("----------------------------\n");
 }
 
-// Imprime el resumen estadístico de tareas activas.
+/**
+ * Imprime las estadísticas.
+ * Función impura: escribe en pantalla.
+ * @param stats Datos ya calculados.
+ */
 export function mostrarEstadisticas(stats: EstadisticasTareas): void {
     console.log("\n=== ESTADÍSTICAS DE TAREAS ACTIVAS ===");
     console.log("Total de tareas: " + stats.total);

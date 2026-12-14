@@ -15,7 +15,12 @@ import { Tarea } from "./Tarea";
 
 
 
-// Pregunta cómo ordenar la lista de tareas activas antes de mostrarla y ejecuta el callback con el resultado.
+/**
+ * Pregunta el criterio de orden y continúa con la lista ordenada.
+ * Función impura: usa la consola.
+ * @param listaActivas Tareas a ordenar.
+ * @param alTerminar Función que recibe el resultado.
+ */
 function elegirOrdenYContinuar(listaActivas: Tarea[], alTerminar: (ordenadas: Tarea[]) => void): void {
     console.log("\n=== ORDENAR TAREAS ACTIVAS ===");
     console.log("[0]. Sin orden especial (orden actual)");
@@ -45,7 +50,10 @@ function elegirOrdenYContinuar(listaActivas: Tarea[], alTerminar: (ordenadas: Ta
     });
 }
 
-// Menú principal de la aplicación.
+/**
+ * Muestra el menú principal y ejecuta la opción elegida.
+ * Función impura: usa la consola.
+ */
 export function menuPrincipal(): void {
     console.log("=== MENÚ PRINCIPAL ===");
     console.log("[1]. Ver mis tareas");
@@ -79,7 +87,10 @@ export function menuPrincipal(): void {
     });
 }
 
-// Filtra las tareas activas por estado y permite ordenarlas antes de mostrarlas.
+/**
+ * Filtra las tareas activas por estado y las muestra.
+ * Función impura: usa la consola.
+ */
 function menuVerTareas(): void {
     console.log("\n=== TIPOS DE ESTADOS (TAREAS ACTIVAS) ===");
     console.log("[1]. Todas las activas");
@@ -126,7 +137,11 @@ function menuVerTareas(): void {
     });
 }
 
-// Permite seleccionar una tarea del listado y abrir su menú de acciones.
+/**
+ * Permite elegir una tarea del listado.
+ * Función impura: usa la consola.
+ * @param lista Tareas mostradas.
+ */
 function seleccionarTarea(lista: Tarea[]): void {
     if (lista.length === 0) {
         menuVerTareas();
@@ -147,7 +162,10 @@ function seleccionarTarea(lista: Tarea[]): void {
     }
 }
 
-// Busca entre las tareas activas cuyo título contenga el texto ingresado.
+/**
+ * Busca tareas por una parte del título.
+ * Función impura: usa la consola.
+ */
 function buscarTarea(): void {
     rl.question("Introduce el título de una Tarea para buscarla: ", (titulo: string) => {
         const textoBuscado = titulo.trim().toLowerCase();
@@ -168,7 +186,11 @@ function buscarTarea(): void {
     });
 }
 
-// Permite seleccionar una tarea desde los resultados de búsqueda y abrir sus acciones.
+/**
+ * Permite elegir una tarea de la búsqueda.
+ * Función impura: usa la consola.
+ * @param lista Resultados.
+ */
 function seleccionarTareaDesdeBusqueda(lista: Tarea[]): void {
     rl.question("Introduce el número para verla o 0 para volver: ", (num: string) => {
         const indice = parseInt(num, 10);
@@ -185,7 +207,12 @@ function seleccionarTareaDesdeBusqueda(lista: Tarea[]): void {
     });
 }
 
-// Solicita confirmación antes de ejecutar la eliminación lógica y persiste el cambio.
+/**
+ * Pide confirmación y elimina lógicamente.
+ * Función impura: usa la consola y guarda en disco.
+ * @param tarea Tarea a eliminar.
+ * @param volver Función que se ejecuta al terminar.
+ */
 function confirmarYEliminarTarea(tarea: Tarea, volver: () => void): void {
     rl.question(
         `\n¿Seguro que querés eliminar la tarea "${tarea.titulo}"? ([S]í / [N]o): `,
@@ -208,7 +235,12 @@ function confirmarYEliminarTarea(tarea: Tarea, volver: () => void): void {
     );
 }
 
-// Muestra el detalle de una tarea y ofrece editarla, eliminarla lógicamente o volver.
+/**
+ * Muestra el detalle y ofrece editar, eliminar o volver.
+ * Función impura: usa la consola.
+ * @param tarea Tarea elegida.
+ * @param volver Menú al que regresar.
+ */
 function menuAccionesTarea(tarea: Tarea, volver: () => void): void {
     mostrarDetalle(tarea);
 
@@ -231,7 +263,10 @@ function menuAccionesTarea(tarea: Tarea, volver: () => void): void {
     );
 }
 
-// Calcula y muestra las estadísticas sobre las tareas activas.
+/**
+ * Calcula y muestra las estadísticas.
+ * Función impura: usa la consola.
+ */
 function verEstadisticasMenu(): void {
     const activas = obtenerTareasActivas(listaDeTareas);
     const stats = obtenerEstadisticas(activas);
@@ -239,7 +274,10 @@ function verEstadisticasMenu(): void {
     menuPrincipal();
 }
 
-// Submenú para ejecutar consultas e inferencias sobre las tareas activas.
+/**
+ * Submenú de prioridad alta, relacionadas y vencidas.
+ * Función impura: usa la consola.
+ */
 function menuConsultas(): void {
     console.log("\n=== CONSULTAS E INFERENCIAS ===");
     console.log("[1]. Tareas de prioridad alta");

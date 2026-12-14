@@ -4,11 +4,18 @@ import { Tarea } from "./Tarea";
 import { traducirParaArchivo } from "./traducir";
 import { TareaArchivo } from "./tipos";
 
-// Ruta por defecto al archivo tasks.json dentro de la carpeta del módulo.
+/** Ubicación por defecto de tasks.json. */
 export const RUTA: string = path.join(__dirname, "tasks.json");
 
 // Lee y parsea tasks.json devolviendo un arreglo de registros sin validar aún,
 // o null si el archivo no existe, no es JSON válido o no es un arreglo.
+
+/**
+ * Lee el archivo. Los errores se atrapan y se muestran.
+ * @param ruta Archivo a leer.
+ * @returns Los registros sin validar, o null si falló.
+ */
+
 export function leerTareas(ruta: string = RUTA): unknown[] | null {
     let texto: string;
 
@@ -45,6 +52,14 @@ export function leerTareas(ruta: string = RUTA): unknown[] | null {
         return datos;
     }
 }
+/**
+ * Escribe las tareas en disco. Los errores de escritura se atrapan.
+ * @param lista Tareas a guardar.
+ * @param ruta Archivo de destino.
+ * @returns true si se guardó.
+ */
+
+
 
 // Traduce las tareas en memoria al formato de archivo y las escribe en disco.
 // Devuelve true si guardó bien o false si falló la escritura.

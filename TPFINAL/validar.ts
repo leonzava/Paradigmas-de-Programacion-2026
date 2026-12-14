@@ -8,7 +8,11 @@ const ESTADOS_VALIDOS: EstadoArchivo[] = [
     "CANCELED"
 ];
 
-// Verifica si un texto puede convertirse en una fecha válida.
+/**
+ * Función pura.
+ * @param texto Valor a revisar.
+ * @returns true si es un texto que representa una fecha.
+ */
 export function fechaValida(texto: unknown): boolean {
     if (typeof texto !== "string") {
         return false;
@@ -24,7 +28,11 @@ export function fechaValida(texto: unknown): boolean {
     }
 }
 
-// Verifica si la dificultad del archivo es 1, 2 o 3.
+/**
+ * Función pura.
+ * @param dificultad Valor a revisar.
+ * @returns true si es 1, 2 o 3.
+ */
 export function dificultadValida(dificultad: unknown): dificultad is DificultadArchivo {
     if (typeof dificultad !== "number") {
         return false;
@@ -35,7 +43,11 @@ export function dificultadValida(dificultad: unknown): dificultad is DificultadA
     }
 }
 
-// Verifica si el estado del archivo es uno de los estados permitidos en el JSON.
+/**
+ * Función pura.
+ * @param estado Valor a revisar.
+ * @returns true si es un estado permitido.
+ */
 export function estadoValido(estado: unknown): estado is EstadoArchivo {
     if (typeof estado !== "string") {
         return false;
@@ -46,7 +58,11 @@ export function estadoValido(estado: unknown): estado is EstadoArchivo {
     }
 }
 
-// Verifica que el título sea texto no vacío y de hasta 100 caracteres.
+/**
+ * Función pura.
+ * @param titulo Valor a revisar.
+ * @returns true si no está vacío y tiene hasta 100 caracteres.
+ */
 export function tituloValido(titulo: unknown): boolean {
     if (typeof titulo !== "string") {
         return false;
@@ -59,7 +75,11 @@ export function tituloValido(titulo: unknown): boolean {
     }
 }
 
-// Verifica que la descripción sea null o un texto de hasta 500 caracteres.
+/**
+ * Función pura.
+ * @param descripcion Valor a revisar.
+ * @returns true si es null o un texto de hasta 500 caracteres.
+ */
 export function descripcionValida(descripcion: unknown): boolean {
     if (descripcion === null) {
         return true;
@@ -72,7 +92,12 @@ export function descripcionValida(descripcion: unknown): boolean {
     }
 }
 
-// Verifica que un objeto leído del archivo cumpla con la estructura mínima válida de TareaArchivo.
+/**
+ * Revisa todos los campos de un registro del archivo.
+ * Función pura.
+ * @param tarea Registro a revisar.
+ * @returns true si se puede cargar.
+ */
 export function tareaValida(tarea: unknown): tarea is TareaArchivo {
     if (typeof tarea !== "object" || tarea === null) {
         return false;
